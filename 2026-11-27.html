@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏趋势日报 · 2026-11-27</title>
+<style>
+:root{--bg:#f3f7ff;--card:#ffffff;--accent:#ff7a45;--accent2:#7c4dff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--success:#10b981;--warning:#f59e0b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#e0f7fa 0%,#fff3e0 50%,#f3e5f5 100%);color:var(--text);line-height:1.6}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+header{text-align:center;padding:40px 0 30px}
+header h1{font-size:2.6rem;margin:0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:var(--muted);margin-top:8px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 0;margin-bottom:24px}
+nav ul{display:flex;justify-content:center;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--text);font-weight:600;padding:6px 14px;border-radius:20px;transition:.2s}
+nav a:hover{background:var(--accent);color:#fff}
+.date-nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.date-nav label{font-size:.9rem;font-weight:600;color:var(--muted)}
+.date-nav select{padding:6px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.9rem;cursor:pointer}
+.section{background:var(--card);border-radius:20px;padding:28px;margin-bottom:28px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.section h2{display:flex;align-items:center;gap:10px;font-size:1.5rem;margin-top:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;color:#fff;background:var(--accent2)}
+.badge-chart{background:var(--success)}
+.card{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;transition:.2s}
+.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateY(-2px)}
+.card h3{margin:0 0 8px;font-size:1.1rem}
+.card .meta{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.card p{margin:6px 0}
+.card a{color:var(--accent2);text-decoration:none;font-weight:600}
+.card a:hover{text-decoration:underline}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:12px}
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#f9fafb;font-weight:700}
+tr:hover{background:#f9fafb}
+.rank{font-weight:800;color:var(--accent)}
+.cat-row td{background:#f9fafb;font-weight:700;color:var(--accent2)}
+.footer{text-align:center;color:var(--muted);padding:30px 0;font-size:.85rem}
+
+.game-icon{width:28px;height:28px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px;border:1px solid var(--border);background:#f3f4f6}
+.brief-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.brief-card{border:1px solid var(--border);border-radius:16px;padding:18px;background:#fff;transition:.2s;display:flex;flex-direction:column}
+.brief-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.08);transform:translateY(-2px)}
+.brief-title{font-size:1.05rem;font-weight:700;line-height:1.45;margin-bottom:8px;color:var(--text)}
+.brief-why{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px;flex:1}
+.brief-link a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:.2s;width:fit-content}
+.brief-link a:hover{background:var(--accent2);transform:translateX(2px)}
+.sub-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.sub-nav-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;transition:.2s}
+.sub-nav-btn:hover{background:#f3f4f6}
+.sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.new7-tab{display:none}
+.new7-tab.active{display:block}
+.channel-tag{display:inline-block;padding:2px 8px;border-radius:10px;background:#eef2ff;color:#4f46e5;font-size:.75rem;font-weight:600;margin-right:4px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🎮 游戏趋势日报</h1>
+<p>数据日期：2026-11-27 · 来源：游研所 MCP</p>
+</header>
+<nav>
+<ul>
+<li><a href="#brief">每日简报</a></li>
+<li><a href="#new7">最近7天新游</a></li>
+<li><a href="#material">素材榜</a></li>
+<li><a href="#trend">品类趋势</a></li>
+<li><a href="#userTrend">用户关注趋势</a></li>
+</ul>
+<div class="date-nav">
+<label for="dateNav">📅 日期</label>
+<select id="dateNav"><option>加载中...</option></select>
+</div>
+</nav>
+
+<section id="brief" class="section">
+<h2>✍️ 每日简报</h2>
+<p style="color:var(--muted)">精选 8 条游戏行业动态，标题 + 一句摘要 + 为什么值得看 + 原文链接。</p>
+<div class="brief-list">
+<article class="brief-card">
+<div class="brief-title">玩过这 5 款独立手游，才懂何为好玩精品</div>
+<div class="brief-why">值得看：独立手游小而美</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MzYzMTA1NzIyMQ==&mid=2247496966&idx=1&sn=ccb1632a38536bfdcbb98cd39a811392&chksm=f15f2c1ee42005d8418121613a3944d35e0b9e11368c3c06fa80b100306c30f35c70d1dd3591&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">不花一分钱：一套提示词模板，把同一套骨骼动画换成多个角色</div>
+<div class="brief-why">值得看：AI图集换肤工作流</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MzUzMDQ5OTk5OQ==&mid=2247487236&idx=1&sn=2dcdae5e752f5db38950d8a6473e50f4&chksm=fb0c4f9ccca0a6b2d06670121f84a26ffcae70e79e149a99ea2dd30649dbbde971cf1efdde57&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">首日流水破亿，玩家对《蓝色星原》五年如一的期待，于此时开花</div>
+<div class="brief-why">值得看：首日流水破亿</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MjM5NjE4MTQyMg==&mid=2653636721&idx=1&sn=0bebb41dfe3beabc610cba133af42769&chksm=bc0a03c3b0de3d0dce89c0034ee3a1895813f5a5edd2c95badeca55d5e7c1714625dce56c681&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">蛮啾《蓝色星原：旅谣》首日成绩出炉，制作人陈鹤内部信：这是我们新历程的起点</div>
+<div class="brief-why">值得看：PC端占比超65%</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MjM5NjE4MTQyMg==&mid=2653636721&idx=2&sn=f353b9f164a698f7bcb7d3b322ae777e&chksm=bcf752a1399318d58f008878e2501672df7bb55e21514598b9d4d92eb1641b2c2821022a2c39&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">修复信任、不追短期爆发，DNF手游制作人：80%才是合格线</div>
+<div class="brief-why">值得看：长线生态正循环</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MjM5MDEwMTk2MA==&mid=2651308992&idx=1&sn=1988fe4693ad45652660aa4982f70a0f&chksm=bc13e2a31e2d5557b11761f6054b815d4841d270bdf4afb202ec7dd87b2591fb94e8175bf564&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">前作一度“0差评”，仅隔8个月：顺手做的小项目又爆了</div>
+<div class="brief-why">值得看：双人团队短作突围</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MjM5MDEwMTk2MA==&mid=2651308992&idx=2&sn=e73519d1c67e855541dd25434685e09e&chksm=bce5efe6a1d17fe12c2719ed06f4a9c18b277dd463f87d4dcabaf5633db5372f4f5fd532b23a&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">两天，三个AI，一款3D昆虫游戏：验收时，AI给自己打了40分</div>
+<div class="brief-why">值得看：AI提效但质量待验</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MzU4NTcxMjE1Mg==&mid=2247499567&idx=1&sn=8796acc6de9b81075527ba58c72720b6&chksm=fce15ba79085467136df8352100bb9e4eeea03cf62d63823f26803bdfb7fe648f82c10321bc1&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+<article class="brief-card">
+<div class="brief-title">怎么做一款能赚钱的互动影游，一个关于立项、AI工具与变现探索的分享</div>
+<div class="brief-why">值得看：小说作者可做互动影游</div>
+<div class="brief-link"><a href="http://mp.weixin.qq.com/s?__biz=MzIwOTc2MjY2MA==&mid=2247553802&idx=1&sn=f76370b7038d70b8e33312c3b756a0cc&chksm=96210377d40b3b6f7d0ab216a9d2883fb4b1981378b9fcf60504a77d90cb369fbbd7f9721c69&scene=126&sessionid=0#rd" target="_blank" rel="noopener">阅读原文 →</a></div>
+</article>
+</div>
+</section>
+<section id="new7" class="section">
+<h2>🎮 最近 7 天新游</h2>
+<p style="color:var(--muted)">对比本期与 7 天前的人气榜和畅销榜，分别筛出新进榜产品。</p>
+<div class="sub-nav">
+<button class="sub-nav-btn active" data-target="wx-sale" onclick="showNew7('wx-sale')">微小畅销榜</button>
+<button class="sub-nav-btn" data-target="wx-pop" onclick="showNew7('wx-pop')">微小人气榜</button>
+<button class="sub-nav-btn" data-target="dy-sale" onclick="showNew7('dy-sale')">抖小畅销榜</button>
+<button class="sub-nav-btn" data-target="dy-pop" onclick="showNew7('dy-pop')">抖小人气榜</button>
+</div>
+<div id="new7-wx-sale" class="new7-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th><th>机会点</th></tr></thead><tbody>
+<tr><td class="rank">4</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966958" alt="" loading="lazy">我叫MT：崛起</td><td>海南祺曜互动娱乐有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
+<tr><td class="rank">17</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966930" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 新进榜且排名较高（17），可关注其素材与留存。</td></tr>
+<tr><td class="rank">22</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/sz_mmbiz_png/FCCGUtO5AqCVwchKUlAf1aqGY7eRsib2S5iajNy1OV7gJnEcMF2eVMdILWF61qxhhjMw91cSNaj15aicJdmdrGHA0CkruPMicibGOcVUUt6o3Fwk/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">星期六魔王</td><td>厦门魔兔网络科技有限公司</td><td>模拟经营</td><td>新进榜且排名较高（22），可关注其素材与留存。</td></tr>
+<tr><td class="rank">25</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34902347" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td>二合</td><td>二合/合成玩法新进榜，近期素材投放活跃。 新进榜且排名较高（25），可关注其素材与留存。</td></tr>
+<tr><td class="rank">30</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/HUJnQUjcSDZThI4a1MXzr8sPDicNiaxfP4DVAzWe7J2ic5uuW1h2ytncpB3MWQ7PyicicUiaa5gDx7AKFZQziayvLWFyhiaYTwATWMvXax73UqDmvoM/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">三国志幻想大陆</td><td>广州龙畅网络科技有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜且排名较高（30），可关注其素材与留存。</td></tr>
+<tr><td class="rank">49</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963599" alt="" loading="lazy">斗破苍穹：斗帝之路</td><td>三七集团</td><td>动作</td><td>新进榜（排名 49），可观察后续上升势头。</td></tr>
+<tr><td class="rank">52</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963495" alt="" loading="lazy">俱乐大玩家</td><td>大梦龙途</td><td>对战</td><td>新进榜（排名 52），可观察后续上升势头。</td></tr>
+<tr><td class="rank">60</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34814832" alt="" loading="lazy">指尖王国</td><td>深圳掌娱趣</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 60），可观察后续上升势头。</td></tr>
+<tr><td class="rank">65</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34816042" alt="" loading="lazy">超能下蛋鸭</td><td>波克</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 65），可观察后续上升势头。</td></tr>
+<tr><td class="rank">74</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964892" alt="" loading="lazy">大荒玄奇</td><td>广州鑫量网络科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 74），可观察后续上升势头。</td></tr>
+<tr><td class="rank">76</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34742330" alt="" loading="lazy">快来当领主</td><td>大梦龙途</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 76），可观察后续上升势头。</td></tr>
+<tr><td class="rank">77</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34632355" alt="" loading="lazy">手机反恐特别行动</td><td>欢乐扬帆</td><td>射击</td><td>新进榜（排名 77），可观察后续上升势头。</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966025" alt="" loading="lazy">三国：箭雨千军</td><td>广州明日游戏科技有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 80），可观察后续上升势头。</td></tr>
+<tr><td class="rank">81</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963304" alt="" loading="lazy">无尽火线</td><td>途游</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 81），可观察后续上升势头。</td></tr>
+<tr><td class="rank">84</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592443" alt="" loading="lazy">英雄杀</td><td>IEG</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 84），可观察后续上升势头。</td></tr>
+<tr><td class="rank">85</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592361" alt="" loading="lazy">口袋奇兵</td><td>北京江娱</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜（排名 85），可观察后续上升势头。</td></tr>
+<tr><td class="rank">87</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34953224" alt="" loading="lazy">心跳陷落</td><td>苏州好玩友</td><td>女性</td><td>新进榜（排名 87），可观察后续上升势头。</td></tr>
+<tr><td class="rank">88</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592409" alt="" loading="lazy">我是大东家</td><td>益世界</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 新进榜（排名 88），可观察后续上升势头。</td></tr>
+<tr><td class="rank">89</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34953210" alt="" loading="lazy">小兵有前途</td><td>宝可嘻</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜（排名 89），可观察后续上升势头。</td></tr>
+<tr><td class="rank">90</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966198" alt="" loading="lazy">武林乾坤</td><td>深圳影流互娱科技有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 90），可观察后续上升势头。</td></tr>
+<tr><td class="rank">93</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592374" alt="" loading="lazy">叫我大掌柜</td><td>三七集团</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 新进榜（排名 93），可观察后续上升势头。</td></tr>
+<tr><td class="rank">94</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34762375" alt="" loading="lazy">热血江湖传</td><td>贪玩系</td><td>MMORPG</td><td>MMORPG 赛道新面孔，用户 ARPU 高、运营周期长。 新进榜（排名 94），可观察后续上升势头。</td></tr>
+<tr><td class="rank">95</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34602378" alt="" loading="lazy">财神十三张</td><td>上海黑布林数码科技有限公司</td><td>扑克</td><td>扑克棋牌类新面孔，用户群体稳定。 新进榜（排名 95），可观察后续上升势头。</td></tr>
+<tr><td class="rank">99</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592382" alt="" loading="lazy">几何王国</td><td>广州乐玩</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 99），可观察后续上升势头。</td></tr>
+<tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34702332" alt="" loading="lazy">彩色消除</td><td>深圳掌娱趣</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 100），可观察后续上升势头。</td></tr>
+</tbody></table></div>
+<div id="new7-wx-pop" class="new7-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th><th>机会点</th></tr></thead><tbody>
+<tr><td class="rank">6</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966933" alt="" loading="lazy">捞火锅啊</td><td>武汉市多比特信息科技有限公司</td><td>益智</td><td>强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
+<tr><td class="rank">9</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966928" alt="" loading="lazy">动物搬搬砖</td><td>广州摩摩达科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
+<tr><td class="rank">11</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966849" alt="" loading="lazy">龙岛起源进化</td><td>-</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜且排名较高（11），可关注其素材与留存。</td></tr>
+<tr><td class="rank">14</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966877" alt="" loading="lazy">几何大作战</td><td>厦门好鸟科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜且排名较高（14），可关注其素材与留存。</td></tr>
+<tr><td class="rank">16</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966927" alt="" loading="lazy">砸墙模拟器手游</td><td>个人开发者</td><td>益智</td><td>新进榜且排名较高（16），可关注其素材与留存。</td></tr>
+<tr><td class="rank">32</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966585" alt="" loading="lazy">消失的蛋</td><td>广州掌宇网络科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 32），可观察后续上升势头。</td></tr>
+<tr><td class="rank">36</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34902347" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td>二合</td><td>二合/合成玩法新进榜，近期素材投放活跃。 新进榜（排名 36），可观察后续上升势头。</td></tr>
+<tr><td class="rank">37</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/R1B0kuPpC02boNTHiaOB56FxFSon6WXdhLfWky5yHx4ib5W3Rg99xs8dB2tByJyfTWialrWZ0AaJGZoh0MtiaEmOh96oxEhHEECibIUPTbLblic54/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">碰碰水果</td><td>深圳市多乐王国科技有限公司</td><td>益智</td><td>新进榜（排名 37），可观察后续上升势头。</td></tr>
+<tr><td class="rank">47</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966852" alt="" loading="lazy">上课偷吃别被抓游戏</td><td>个人开发者</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 47），可观察后续上升势头。</td></tr>
+<tr><td class="rank">55</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966930" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 新进榜（排名 55），可观察后续上升势头。</td></tr>
+<tr><td class="rank">58</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966899" alt="" loading="lazy">开商店真实模拟</td><td>北京易趣互娱科技有限公司</td><td>益智</td><td>新进榜（排名 58），可观察后续上升势头。</td></tr>
+<tr><td class="rank">59</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/sz_mmbiz_png/tMVkFibW25GSQ6gBzG6bcs8Wfrfdic2Gm172aNmvJLtOnCu51k2Tw1wJzsaa9Lu2Sl9uiakicghlWtBgdJUuPnOYGAUus7eicpcRmr6ta5mMth4c/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">沉浸式清洁达人</td><td>深圳市时间坊贸易有限公司</td><td>其他</td><td>新进榜（排名 59），可观察后续上升势头。</td></tr>
+<tr><td class="rank">61</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34802447" alt="" loading="lazy">砸墙模拟器无限金币</td><td>个人开发者</td><td>益智</td><td>新进榜（排名 61），可观察后续上升势头。</td></tr>
+<tr><td class="rank">64</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/sz_mmbiz_png/FCCGUtO5AqCVwchKUlAf1aqGY7eRsib2S5iajNy1OV7gJnEcMF2eVMdILWF61qxhhjMw91cSNaj15aicJdmdrGHA0CkruPMicibGOcVUUt6o3Fwk/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">星期六魔王</td><td>厦门魔兔网络科技有限公司</td><td>模拟经营</td><td>新进榜（排名 64），可观察后续上升势头。</td></tr>
+<tr><td class="rank">65</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963494" alt="" loading="lazy">轻松就通关</td><td>湖南快乐芒果互娱科技有限公司</td><td>益智</td><td>新进榜（排名 65），可观察后续上升势头。</td></tr>
+<tr><td class="rank">71</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966931" alt="" loading="lazy">转盘拼豆</td><td>武汉昀路安洋信息技术有限公司</td><td>益智</td><td>新进榜（排名 71），可观察后续上升势头。</td></tr>
+<tr><td class="rank">75</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/rTkiaxAa2Hon6Yl3DMcy76jT53jF4vR0XuBLxFpTDfdibLOhQnHMa6bABdf1lZfOpvSPSrdVib8kO17vHI7ZM6oTbicMyrLdmQy8Uic5s41AjPXM/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">勇闯千关</td><td>广州宝莉科技有限公司</td><td>益智</td><td>新进榜（排名 75），可观察后续上升势头。</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966932" alt="" loading="lazy">拼图我最行</td><td>武汉多比特</td><td>益智</td><td>新进榜（排名 80），可观察后续上升势头。</td></tr>
+<tr><td class="rank">91</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965471" alt="" loading="lazy">叠叠乐消消</td><td>海南土狼网络科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 91），可观察后续上升势头。</td></tr>
+<tr><td class="rank">92</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966900" alt="" loading="lazy">全职收纳师</td><td>深圳市掌动无限科技有限公司</td><td>休闲</td><td>新进榜（排名 92），可观察后续上升势头。</td></tr>
+<tr><td class="rank">96</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34820924" alt="" loading="lazy">我连个豆</td><td>杭州飓风</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 96），可观察后续上升势头。</td></tr>
+<tr><td class="rank">97</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966958" alt="" loading="lazy">我叫MT：崛起</td><td>海南祺曜互动娱乐有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 97），可观察后续上升势头。</td></tr>
+<tr><td class="rank">99</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/sQG96b1cMOjyf8fd2r9ISmTtGcTwdQiclibhjHzJgiakWbicjfvm5OdqTJdwIHJbPDdbmkHjRwfVN3gxT0Abw34L6MUVFW3z5UM9iatAKFB87q7E/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">美食吃播挑战</td><td>深圳市欢乐畅玩科技有限公司</td><td>其他</td><td>新进榜（排名 99），可观察后续上升势头。</td></tr>
+</tbody></table></div>
+<div id="new7-dy-sale" class="new7-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th><th>机会点</th></tr></thead><tbody>
+<tr><td class="rank">71</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812573" alt="" loading="lazy">百炼英雄</td><td>深圳九九互动</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 71），可观察后续上升势头。</td></tr>
+<tr><td class="rank">77</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963444" alt="" loading="lazy">斗破苍穹：斗帝之路</td><td>三七集团</td><td>动作</td><td>新进榜（排名 77），可观察后续上升势头。</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34818011" alt="" loading="lazy">第七大道新弹弹堂</td><td>深圳第七大道科技有限公司</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 80），可观察后续上升势头。</td></tr>
+<tr><td class="rank">83</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965732" alt="" loading="lazy">天命行者</td><td>大蓝</td><td>放置</td><td>放置品类新面孔，长线收益和轻度运营是亮点。 新进榜（排名 83），可观察后续上升势头。</td></tr>
+<tr><td class="rank">84</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963262" alt="" loading="lazy">我要当城主</td><td>广西天牛信息技术有限公司</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 84），可观察后续上升势头。</td></tr>
+<tr><td class="rank">85</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34962513" alt="" loading="lazy">心跳陷落</td><td>苏州好玩友</td><td>女性</td><td>新进榜（排名 85），可观察后续上升势头。</td></tr>
+<tr><td class="rank">87</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964127" alt="" loading="lazy">王牌射手</td><td>北京伟恩无限信息技术有限公司</td><td>1</td><td>新进榜（排名 87），可观察后续上升势头。</td></tr>
+<tr><td class="rank">88</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34817455" alt="" loading="lazy">一拳超人：最强之男</td><td>（小游戏版发行）</td><td>放置</td><td>放置品类新面孔，长线收益和轻度运营是亮点。 新进榜（排名 88），可观察后续上升势头。</td></tr>
+<tr><td class="rank">90</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966774" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 新进榜（排名 90），可观察后续上升势头。</td></tr>
+<tr><td class="rank">93</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965193" alt="" loading="lazy">小兵有前途</td><td>宝可嘻</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜（排名 93），可观察后续上升势头。</td></tr>
+<tr><td class="rank">98</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964060" alt="" loading="lazy">热血佣兵</td><td>苏州聚和网络科技有限公司</td><td>MMORPG</td><td>MMORPG 赛道新面孔，用户 ARPU 高、运营周期长。 新进榜（排名 98），可观察后续上升势头。</td></tr>
+<tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963045" alt="" loading="lazy">忍者冒险团</td><td>海口见多识广科技有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 新进榜（排名 100），可观察后续上升势头。</td></tr>
+</tbody></table></div>
+<div id="new7-dy-pop" class="new7-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th><th>机会点</th></tr></thead><tbody>
+<tr><td class="rank">12</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966904" alt="" loading="lazy">脑洞谜题等你来</td><td>成都之牧互动网络科技有限公司</td><td>超休闲</td><td>新进榜且排名较高（12），可关注其素材与留存。</td></tr>
+<tr><td class="rank">17</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967016" alt="" loading="lazy">消不到我呀</td><td>成都布尔凯索科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜且排名较高（17），可关注其素材与留存。</td></tr>
+<tr><td class="rank">20</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966302" alt="" loading="lazy">最后亿关</td><td>重庆宸启互娱科技有限公司</td><td>1</td><td>新进榜且排名较高（20），可关注其素材与留存。</td></tr>
+<tr><td class="rank">26</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966934" alt="" loading="lazy">涡轮螺旋桨飞行模拟</td><td>北京安思科技发展有限公司</td><td>超休闲</td><td>新进榜且排名较高（26），可关注其素材与留存。</td></tr>
+<tr><td class="rank">32</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965835" alt="" loading="lazy">最牛大冒险</td><td>重庆苍玄科技有限公司</td><td>1</td><td>新进榜（排名 32），可观察后续上升势头。</td></tr>
+<tr><td class="rank">35</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964127" alt="" loading="lazy">王牌射手</td><td>北京伟恩无限信息技术有限公司</td><td>1</td><td>新进榜（排名 35），可观察后续上升势头。</td></tr>
+<tr><td class="rank">42</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34820638" alt="" loading="lazy">不可思议王者</td><td>南京游知卿信息科技有限公司</td><td>1</td><td>新进榜（排名 42），可观察后续上升势头。</td></tr>
+<tr><td class="rank">44</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966582" alt="" loading="lazy">开心找不停</td><td>广州池骋网络科技有限公司</td><td>1</td><td>新进榜（排名 44），可观察后续上升势头。</td></tr>
+<tr><td class="rank">49</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966923" alt="" loading="lazy">速通脑洞王</td><td>深圳市烽镞互娱科技有限公司</td><td>超休闲</td><td>新进榜（排名 49），可观察后续上升势头。</td></tr>
+<tr><td class="rank">54</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966727" alt="" loading="lazy">脑子一团火</td><td>深圳市烽镞互娱科技有限公司</td><td>休闲</td><td>新进榜（排名 54），可观察后续上升势头。</td></tr>
+<tr><td class="rank">55</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964024" alt="" loading="lazy">每天玩一关吧</td><td>成都布尔凯索科技有限公司</td><td>益智</td><td>新进榜（排名 55），可观察后续上升势头。</td></tr>
+<tr><td class="rank">58</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34818421" alt="" loading="lazy">奔奔王国</td><td>点点互动</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜（排名 58），可观察后续上升势头。</td></tr>
+<tr><td class="rank">64</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966730" alt="" loading="lazy">暴躁小火龙</td><td>武汉爆鸣互娱科技有限公司</td><td>超休闲</td><td>新进榜（排名 64），可观察后续上升势头。</td></tr>
+<tr><td class="rank">68</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34922814" alt="" loading="lazy">插头先生</td><td>厦门真嘟假嘟网络科技有限公司</td><td>1</td><td>新进榜（排名 68），可观察后续上升势头。</td></tr>
+<tr><td class="rank">71</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965318" alt="" loading="lazy">动动大脑汁</td><td>深圳市欢乐畅玩科技有限公司</td><td>1</td><td>新进榜（排名 71），可观察后续上升势头。</td></tr>
+<tr><td class="rank">72</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812543" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td><td>策略品类新进榜，用户价值高，观察付费深度。 新进榜（排名 72），可观察后续上升势头。</td></tr>
+<tr><td class="rank">75</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964046" alt="" loading="lazy">头脑风暴大冲关</td><td>广州冰尔信息科技有限公司</td><td>1</td><td>新进榜（排名 75），可观察后续上升势头。</td></tr>
+<tr><td class="rank">76</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966299" alt="" loading="lazy">不服就别玩</td><td>成都手盟网络科技有限公司</td><td>1</td><td>新进榜（排名 76），可观察后续上升势头。</td></tr>
+<tr><td class="rank">77</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34821103" alt="" loading="lazy">遗弃之地</td><td>北京豪腾</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 77），可观察后续上升势头。</td></tr>
+<tr><td class="rank">79</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966983" alt="" loading="lazy">疯狂百变秀</td><td>成都鱼游濠上科技有限公司</td><td>解谜</td><td>新进榜（排名 79），可观察后续上升势头。</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812521" alt="" loading="lazy">跃动小子</td><td>波克</td><td>开箱</td><td>开箱玩法新面孔，付费弹性大。 新进榜（排名 80），可观察后续上升势头。</td></tr>
+<tr><td class="rank">82</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34819837" alt="" loading="lazy">不服来通关</td><td>长沙游品</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 82），可观察后续上升势头。</td></tr>
+<tr><td class="rank">83</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966714" alt="" loading="lazy">暴走植物园</td><td>广州米娅</td><td>塔防</td><td>塔防赛道新面孔，当前买量热度高，可关注商业化设计。 新进榜（排名 83），可观察后续上升势头。</td></tr>
+<tr><td class="rank">89</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963670" alt="" loading="lazy">轻松闯关不费脑</td><td>广州冰尔信息科技有限公司</td><td>1</td><td>新进榜（排名 89），可观察后续上升势头。</td></tr>
+<tr><td class="rank">90</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965998" alt="" loading="lazy">漂移小飞车</td><td>广州卿云网络有限公司</td><td>休闲</td><td>新进榜（排名 90），可观察后续上升势头。</td></tr>
+<tr><td class="rank">92</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965294" alt="" loading="lazy">解锁迷局</td><td>重庆虚屿科技有限公司</td><td>1</td><td>新进榜（排名 92），可观察后续上升势头。</td></tr>
+<tr><td class="rank">93</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34902665" alt="" loading="lazy">欢乐收纳</td><td>珠海树帜信息科技有限公司</td><td>休闲</td><td>新进榜（排名 93），可观察后续上升势头。</td></tr>
+<tr><td class="rank">94</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966985" alt="" loading="lazy">大脑平衡大挑战</td><td>成都狮子兔科技有限公司</td><td>休闲</td><td>新进榜（排名 94），可观察后续上升势头。</td></tr>
+<tr><td class="rank">95</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966506" alt="" loading="lazy">又消麻了</td><td>海南麦豆信息科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜（排名 95），可观察后续上升势头。</td></tr>
+<tr><td class="rank">98</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965470" alt="" loading="lazy">永不言弃：镜世界</td><td>重庆黑耀智能科技研究院有限公司</td><td>1</td><td>新进榜（排名 98），可观察后续上升势头。</td></tr>
+<tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967017" alt="" loading="lazy">蛇途无量</td><td>惠州魔锋科技有限公司</td><td>超休闲</td><td>新进榜（排名 100），可观察后续上升势头。</td></tr>
+</tbody></table></div>
+</section>
+<section id="material" class="section">
+<h2>️ 素材榜</h2>
+<p style="color:var(--muted)">基于 buy_material / total 日榜整理，按品类分组。同一游戏多个素材包已合并，渠道列显示该游戏在 buy_material 以外的上架平台。</p>
+<table><thead><tr><th>品类</th><th>游戏</th><th>开发商</th><th>渠道</th><th>素材包</th><th>最高榜次</th><th title="括号内为各素材包分数，总和为该品类素材量">素材量</th></tr></thead><tbody>
+<tr class="cat-row"><td rowspan="10">策略 <span style="color:var(--muted);font-weight:400">(10款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=544" alt="" loading="lazy">率土之滨</td><td>网易</td><td><span class="channel-tag">iOS</span></td><td>1</td><td class="rank">2</td><td>98</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=857376" alt="" loading="lazy">疯狂水世界</td><td>益世界</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">7</td><td>163 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(92+71)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=838629" alt="" loading="lazy">向末日开炮</td><td>大梦龙途</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">15</td><td>152 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(78+74)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=313060" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">20</td><td>138 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(76+62)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=5542" alt="" loading="lazy">三国志·战略版</td><td>广州简悦信息科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">27</td><td>74</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=152390" alt="" loading="lazy">三国：谋定天下</td><td>北京b站-三议</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">28</td><td>74</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=168876" alt="" loading="lazy">无尽冬日</td><td>点点互动</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">42</td><td>138 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(71+67)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1354455" alt="" loading="lazy">三国志：王道天下</td><td>-</td><td>-</td><td>1</td><td class="rank">43</td><td>71</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=839555" alt="" loading="lazy">奔奔王国</td><td>点点互动</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>3</td><td class="rank">55</td><td>193 <span style="color:var(--muted);font-size:.8rem" title="3 个素材包得分">(68+65+60)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=786353" alt="" loading="lazy">造化仙府</td><td>途游</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">79</td><td>64</td></tr>
+<tr class="cat-row"><td rowspan="9">塔防 <span style="color:var(--muted);font-weight:400">(9款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=157720" alt="" loading="lazy">永远的蔚蓝星球</td><td>9377系</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">8</td><td>166 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(92+74)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=120445" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">14</td><td>151 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(79+72)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=413121" alt="" loading="lazy">指尖幻影</td><td>乘游科技</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">19</td><td>77</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=168805" alt="" loading="lazy">武侠大明星</td><td>大梦龙途</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">46</td><td>71</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=846461" alt="" loading="lazy">不服来通关</td><td>长沙游品</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">59</td><td>68</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=763717" alt="" loading="lazy">保卫向日葵</td><td>大梦龙途</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">66</td><td>67</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=372623" alt="" loading="lazy">元气蛋蛋王</td><td>深圳澎云科技有限公司</td><td><span class="channel-tag">抖小</span></td><td>1</td><td class="rank">72</td><td>66</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=802910" alt="" loading="lazy">看谁能打过</td><td>长沙游品科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">73</td><td>66</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1344162" alt="" loading="lazy">看谁打不过</td><td>长沙游品科技有限公司</td><td><span class="channel-tag">抖小</span></td><td>1</td><td class="rank">74</td><td>65</td></tr>
+<tr class="cat-row"><td rowspan="10">其他 <span style="color:var(--muted);font-weight:400">(10款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=805078" alt="" loading="lazy">零点品悦</td><td>杭州亿起爆量信息技术有限公司</td><td>-</td><td>1</td><td class="rank">5</td><td>95</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1414673" alt="" loading="lazy">欢乐大挑战</td><td>-</td><td><span class="channel-tag">华为小游戏</span></td><td>1</td><td class="rank">11</td><td>85</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=11615" alt="" loading="lazy">4399游戏盒</td><td>四三九九网络股份有限公司</td><td>-</td><td>1</td><td class="rank">35</td><td>73</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1407952" alt="" loading="lazy">我叫MT：崛起</td><td>-</td><td><span class="channel-tag">华为</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">54</td><td>69</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=23105" alt="" loading="lazy">233乐园</td><td>北京展心展力信息科技有限公司</td><td>-</td><td>1</td><td class="rank">62</td><td>67</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=3360" alt="" loading="lazy">TapTap</td><td>易玩（上海）网络科技有限公司</td><td>-</td><td>1</td><td class="rank">64</td><td>67</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1419414" alt="" loading="lazy">甄嬛传：归来</td><td>-</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">67</td><td>66</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1430009" alt="" loading="lazy">都是勇者</td><td>武汉手盟网络科技股份有限公司</td><td>-</td><td>1</td><td class="rank">76</td><td>65</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=13741" alt="" loading="lazy">九游</td><td>-</td><td>-</td><td>1</td><td class="rank">78</td><td>64</td></tr>
+<tr><td>救了个狗</td><td>-</td><td>-</td><td>1</td><td class="rank">81</td><td>64</td></tr>
+<tr class="cat-row"><td rowspan="7">消除 <span style="color:var(--muted);font-weight:400">(7款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1358434" alt="" loading="lazy">未知游戏</td><td>-</td><td>-</td><td>2</td><td class="rank">3</td><td>171 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(96+75)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=847186" alt="" loading="lazy">吃碰大消除</td><td>厦门登游科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span></td><td>1</td><td class="rank">53</td><td>69</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=729" alt="" loading="lazy">开心消消乐</td><td>北京乐元素</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">60</td><td>68</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1410918" alt="" loading="lazy">真消不过你</td><td>广州小贝科技有限公司</td><td><span class="channel-tag">抖小</span></td><td>1</td><td class="rank">69</td><td>66</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1379070" alt="" loading="lazy">不按套路消</td><td>海南乐果互娱科技有限公司</td><td>-</td><td>1</td><td class="rank">77</td><td>64</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1439913" alt="" loading="lazy">指上休闲王者</td><td>-</td><td>-</td><td>1</td><td class="rank">88</td><td>62</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=838383" alt="" loading="lazy">吃碰趣消消</td><td>厦门登游科技有限公司</td><td>-</td><td>1</td><td class="rank">91</td><td>62</td></tr>
+<tr class="cat-row"><td rowspan="5">二合 <span style="color:var(--muted);font-weight:400">(5款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1348616" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>3</td><td class="rank">12</td><td>215 <span style="color:var(--muted);font-size:.8rem" title="3 个素材包得分">(84+71+60)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=139416" alt="" loading="lazy">浪漫餐厅</td><td>柠檬微趣</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">18</td><td>77</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=382163" alt="" loading="lazy">向往的生活</td><td>深圳必凡</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">34</td><td>73</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1382494" alt="" loading="lazy">工匠小能手</td><td>深圳动能无线</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">83</td><td>64</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=811910" alt="" loading="lazy">梦幻消除战</td><td>喜扑游戏</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">94</td><td>62</td></tr>
+<tr class="cat-row"><td rowspan="6">回合制 <span style="color:var(--muted);font-weight:400">(6款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1393922" alt="" loading="lazy">梦幻西游：再续前缘</td><td>-</td><td><span class="channel-tag">iOS</span></td><td>1</td><td class="rank">1</td><td>100</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=808" alt="" loading="lazy">梦幻西游</td><td>杭州网易雷火科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">4</td><td>95</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=108131" alt="" loading="lazy">大话西游：归来</td><td>杭州网易雷火科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">26</td><td>75</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1412739" alt="" loading="lazy">梦幻西游电脑版</td><td>-</td><td>-</td><td>1</td><td class="rank">33</td><td>73</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1394392" alt="" loading="lazy">永夜起源</td><td>广州招崭信息科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">61</td><td>68</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=805" alt="" loading="lazy">大话西游</td><td>杭州网易雷火科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">92</td><td>62</td></tr>
+<tr class="cat-row"><td rowspan="2">女性经营 <span style="color:var(--muted);font-weight:400">(2款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=841876" alt="" loading="lazy">我的花园世界</td><td>厦门摩多</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">9</td><td>161 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(89+72)</span></td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1345104" alt="" loading="lazy">时尚百货城</td><td>爱的番茄</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>3</td><td class="rank">25</td><td>202 <span style="color:var(--muted);font-size:.8rem" title="3 个素材包得分">(75+67+60)</span></td></tr>
+<tr class="cat-row"><td rowspan="4">MMORPG <span style="color:var(--muted);font-weight:400">(4款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=110130" alt="" loading="lazy">超自然行动组</td><td>巨人网络（自研）</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">6</td><td>95</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1338643" alt="" loading="lazy">灵妖劫</td><td>-</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span></td><td>1</td><td class="rank">31</td><td>74</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=95407" alt="" loading="lazy">鸣潮</td><td>广州库洛科技有限公司</td><td><span class="channel-tag">华为</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">86</td><td>63</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=139039" alt="" loading="lazy">仙遇</td><td>海南云开网络科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">99</td><td>60</td></tr>
+<tr class="cat-row"><td rowspan="2">放置 <span style="color:var(--muted);font-weight:400">(2款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=107595" alt="" loading="lazy">青云诀之伏魔</td><td>青时游戏</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">13</td><td>83</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1390952" alt="" loading="lazy">天命行者</td><td>大蓝</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>2</td><td class="rank">84</td><td>126 <span style="color:var(--muted);font-size:.8rem" title="2 个素材包得分">(64+62)</span></td></tr>
+<tr class="cat-row"><td rowspan="3">经营 <span style="color:var(--muted);font-weight:400">(3款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1443040" alt="" loading="lazy">山海有花田</td><td>-</td><td><span class="channel-tag">微小</span></td><td>1</td><td class="rank">50</td><td>70</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1405387" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">70</td><td>66</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=144654" alt="" loading="lazy">这城有良田</td><td>益世界</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">85</td><td>63</td></tr>
+<tr class="cat-row"><td rowspan="2">卡牌 <span style="color:var(--muted);font-weight:400">(2款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=840911" alt="" loading="lazy">三国大冒险</td><td>郑州天纵</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">30</td><td>74</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=156666" alt="" loading="lazy">星途天城</td><td>-</td><td><span class="channel-tag">华为</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">71</td><td>66</td></tr>
+<tr class="cat-row"><td rowspan="2">开箱 <span style="color:var(--muted);font-weight:400">(2款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=117573" alt="" loading="lazy">寻道大千</td><td>三七集团</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">51</td><td>69</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=401586" alt="" loading="lazy">灵画师</td><td>波克</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">82</td><td>64</td></tr>
+<tr class="cat-row"><td rowspan="1">养成 <span style="color:var(--muted);font-weight:400">(1款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=94100" alt="" loading="lazy">杖剑传说</td><td>厦门雷霆互动网络有限公司</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">iOS</span></td><td>1</td><td class="rank">80</td><td>64</td></tr>
+</tbody></table>
+</section>
+<section id="trend" class="section">
+<section id="trend" class="section">
+<h2> 素材品类素材量周趋势</h2>
+<p style="color:var(--muted)">基于 buy_material 日榜数据，按自然周聚合，统计每个品类的<strong>素材量总和</strong>（score 加总）。数值越高代表该品类投放素材越多。buy_material 历史数据从 2026 年 7 月起较完整，缺失周已跳过；虚线部分为基于近 8 周趋势的线性预测。</p>
+<div style="position:relative;height:460px;width:100%;margin-top:16px">
+<canvas id="categoryTrendChart"></canvas>
+</div>
+</section>
+</section>
+<section id="userTrend" class="section">
+<section id="userTrend" class="section">
+<h2> 各品类在榜产品数趋势</h2>
+<p style="color:var(--muted)">基于微信 + 抖音小游戏人气榜，按自然周聚合统计每个品类在 Top 100 中的<strong>产品数量</strong>。<strong>时间范围从年初至今</strong>，在榜产品越多，说明该品类当前用户关注度越高。虚线部分为基于近 8 周趋势的线性预测。</p>
+<div style="position:relative;height:460px;width:100%;margin-top:16px">
+<canvas id="userTrendChart"></canvas>
+</div>
+</section>
+</section>
+<div class="footer">由 Hermes Agent 通过游研所 MCP 自动生成 · 数据仅供参考</div>
+</div><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const trendData = {"labels": ["07-20", "07-27", "08-03", "08-10", "08-17", "08-24", "08-31", "09-14", "09-21", "09-28", "10-12", "10-26", "11-02", "11-16", "11-23", "11-30", "12-07"], "datasets": [{"label": "策略", "data": [936, 1006, 1059, 954, 1016, 962, 1055, 1216, 1322, 1263, 1182, 1134, 990, 1046, 1165, 1025.2, 994.2], "borderColor": "#ff7a45", "backgroundColor": "#ff7a45", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "塔防", "data": [845, 1205, 1117, 1168, 1096, 793, 946, 841, 785, 753, 884, 1015, 1023, 881, 797, 932.0, 945.2], "borderColor": "#7c4dff", "backgroundColor": "#7c4dff", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "其他", "data": [236, 229, 231, 173, 265, 256, 315, 513, 554, 629, 594, 666, 579, 645, 715, 707.8, 729.1], "borderColor": "#10b981", "backgroundColor": "#10b981", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "消除", "data": [133, 69, 63, 0, 64, 0, 0, 0, 77, 303, 240, 270, 342, 512, 562, 623.4, 697.9], "borderColor": "#f59e0b", "backgroundColor": "#f59e0b", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "二合", "data": [632, 550, 640, 765, 783, 869, 1011, 658, 654, 499, 485, 276, 411, 417, 491, 334.9, 301.3], "borderColor": "#ef4444", "backgroundColor": "#ef4444", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "回合制", "data": [210, 220, 146, 217, 274, 350, 434, 378, 452, 467, 464, 530, 611, 488, 473, 554.8, 570.8], "borderColor": "#3b82f6", "backgroundColor": "#3b82f6", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "女性经营", "data": [307, 310, 305, 320, 379, 364, 244, 357, 365, 398, 381, 368, 373, 369, 363, 370.4, 370.0], "borderColor": "#8b5cf6", "backgroundColor": "#8b5cf6", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "MMORPG", "data": [932, 673, 820, 764, 763, 733, 536, 451, 527, 513, 382, 558, 429, 303, 292, 308.2, 280.7], "borderColor": "#ec4899", "backgroundColor": "#ec4899", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "放置", "data": [333, 391, 262, 266, 202, 264, 210, 260, 212, 223, 303, 259, 65, 136, 209, 141.1, 126.2], "borderColor": "#06b6d4", "backgroundColor": "#06b6d4", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "经营", "data": [129, 65, 62, 182, 143, 385, 337, 148, 357, 410, 346, 135, 128, 129, 199, 132.9, 111.0], "borderColor": "#84cc16", "backgroundColor": "#84cc16", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "卡牌", "data": [201, 273, 214, 223, 152, 139, 145, 207, 73, 83, 156, 224, 156, 140, 140, 155.6, 157.4], "borderColor": "#6366f1", "backgroundColor": "#6366f1", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}, {"label": "开箱", "data": [427, 384, 394, 408, 399, 450, 407, 397, 390, 358, 334, 414, 328, 267, 133, 195.1, 165.7], "borderColor": "#14b8a6", "backgroundColor": "#14b8a6", "tension": 0.3, "pointRadius": 2, "forecastIndex": 14}]};
+const ctx = document.getElementById('categoryTrendChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: trendData,
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+      tooltip: { callbacks: { label: (c) => `${c.dataset.label}: 素材量 ${c.parsed.y}` } }
+    },
+    elements: {
+      line: {
+        segment: {
+          borderDash: ctx => ctx.p0DataIndex >= (ctx.dataset.forecastIndex ?? 999) ? [6, 6] : undefined
+        }
+      }
+    },
+    scales: {
+      y: {
+        title: { display: true, text: '品类素材量总分（越高越多）' },
+        beginAtZero: true
+      },
+      x: { title: { display: true, text: '周' }, ticks: { maxTicksLimit: 12 } }
+    }
+  }
+});
+</script>
+<script>
+const userTrendData = {"labels": ["01-05", "01-12", "01-19", "01-26", "02-02", "02-09", "02-16", "02-23", "03-02", "03-09", "03-16", "03-23", "03-30", "04-06", "04-13", "04-20", "04-27", "05-04", "05-11", "05-18", "05-25", "06-01", "06-08", "06-15", "06-22", "06-29", "07-06", "07-13", "07-20", "07-27", "08-03", "08-10", "08-17", "08-24", "08-31", "09-07", "09-14", "09-21", "09-28", "10-05", "10-12", "10-19", "10-26", "11-02", "11-09", "11-16", "11-23", "11-30", "12-07"], "datasets": [{"label": "消除", "data": [27, 24, 25, 27, 29, 23, 26, 19, 25, 33, 27, 28, 29, 27, 25, 26, 26, 25, 25, 30, 27, 24, 29, 27, 25, 31, 28, 35, 29, 26, 27, 30, 28, 26, 26, 24, 26, 36, 22, 24, 26, 24, 27, 34, 34, 34, 30, 35.5, 36.9], "borderColor": "#ff7a45", "backgroundColor": "#ff7a45", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "休闲", "data": [20, 20, 20, 25, 21, 27, 24, 22, 20, 25, 18, 22, 27, 26, 20, 24, 25, 23, 26, 20, 22, 23, 20, 27, 23, 24, 25, 29, 30, 36, 29, 27, 31, 30, 31, 27, 30, 23, 28, 32, 19, 22, 22, 27, 25, 21, 29, 24.8, 24.8], "borderColor": "#7c4dff", "backgroundColor": "#7c4dff", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "其他", "data": [23, 31, 30, 33, 36, 34, 26, 28, 29, 24, 30, 26, 24, 25, 26, 24, 19, 19, 18, 19, 19, 11, 16, 15, 17, 13, 7, 4, 3, 3, 5, 7, 7, 7, 4, 9, 9, 9, 11, 15, 18, 23, 16, 18, 22, 28, 26, 27.5, 29.0], "borderColor": "#10b981", "backgroundColor": "#10b981", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "益智", "data": [32, 36, 31, 38, 38, 31, 38, 38, 32, 21, 22, 25, 26, 28, 28, 28, 26, 34, 30, 29, 32, 36, 32, 30, 31, 24, 28, 24, 27, 27, 28, 27, 29, 25, 26, 22, 19, 20, 28, 28, 26, 19, 27, 26, 21, 23, 25, 22.7, 22.3], "borderColor": "#f59e0b", "backgroundColor": "#f59e0b", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "塔防", "data": [12, 12, 13, 9, 10, 11, 14, 14, 14, 14, 16, 18, 14, 15, 18, 14, 18, 17, 16, 17, 15, 16, 15, 15, 19, 16, 16, 15, 21, 17, 16, 16, 17, 15, 15, 19, 19, 19, 14, 13, 15, 17, 14, 11, 11, 13, 12, 11.2, 10.8], "borderColor": "#ef4444", "backgroundColor": "#ef4444", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "二合", "data": [10, 9, 10, 8, 9, 9, 8, 9, 9, 9, 10, 8, 7, 7, 7, 8, 9, 6, 10, 10, 10, 12, 11, 11, 10, 11, 10, 12, 13, 12, 12, 11, 12, 14, 13, 13, 12, 12, 12, 12, 13, 11, 12, 12, 12, 11, 10, 10.5, 10.2], "borderColor": "#3b82f6", "backgroundColor": "#3b82f6", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "策略", "data": [7, 6, 6, 6, 5, 5, 5, 7, 6, 7, 7, 8, 6, 7, 7, 8, 8, 8, 8, 8, 9, 10, 7, 7, 8, 9, 7, 6, 7, 8, 9, 9, 8, 8, 11, 9, 9, 10, 10, 10, 11, 11, 9, 9, 9, 8, 8, 7.5, 7.1], "borderColor": "#8b5cf6", "backgroundColor": "#8b5cf6", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "休闲益智", "data": [7, 6, 6, 6, 6, 7, 6, 6, 7, 7, 7, 6, 7, 6, 6, 6, 6, 5, 5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 5, 5, 5, 4, 5, 5, 6, 5, 6, 6, 6, 7, 7, 5, 6, 5, 5, 5.0, 4.8], "borderColor": "#ec4899", "backgroundColor": "#ec4899", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "射击", "data": [5, 6, 7, 5, 6, 6, 5, 6, 6, 7, 7, 7, 7, 8, 7, 7, 7, 8, 7, 7, 8, 9, 10, 10, 9, 11, 13, 11, 11, 9, 11, 12, 12, 8, 9, 11, 10, 9, 11, 9, 6, 7, 9, 8, 10, 7, 5, 6.8, 6.6], "borderColor": "#06b6d4", "backgroundColor": "#06b6d4", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}, {"label": "跑酷", "data": [1, 1, 1, 1, 1, 2, 4, 3, 3, 3, 3, 3, 3, 2, 3, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 3, 3, 4, 3, 4, 4, 5, 2, 3, 3, 3, 3, 4, 3, 3, 5, 5, 4.9, 5.1], "borderColor": "#84cc16", "backgroundColor": "#84cc16", "tension": 0.3, "pointRadius": 2, "forecastIndex": 46}]};
+const uctx = document.getElementById('userTrendChart').getContext('2d');
+new Chart(uctx, {
+  type: 'line',
+  data: userTrendData,
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+      tooltip: { callbacks: { label: (c) => `${c.dataset.label}: 在榜产品数 ${c.parsed.y}` } }
+    },
+    elements: {
+      line: {
+        segment: {
+          borderDash: ctx => ctx.p0DataIndex >= (ctx.dataset.forecastIndex ?? 999) ? [6, 6] : undefined
+        }
+      }
+    },
+    scales: {
+      y: {
+        title: { display: true, text: '各品类在榜产品数（款）' },
+        beginAtZero: true
+      },
+      x: { title: { display: true, text: '周' }, ticks: { maxTicksLimit: 12 } }
+    }
+  }
+});
+</script>
+<script>
+function showNew7(id){
+  document.querySelectorAll('.new7-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('new7-' + id).classList.add('active');
+  document.querySelectorAll('.sub-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+}
+</script>
+<script>
+(function(){
+  const sel = document.getElementById('dateNav');
+  if (!sel) return;
+  fetch('dates.json').then(r => r.json()).then(dates => {
+    sel.innerHTML = '';
+    const currentPath = window.location.pathname.split('/').pop();
+    const currentDate = currentPath === '' || currentPath === 'index.html' ? dates[0] : currentPath.replace('.html', '');
+    dates.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d + '.html';
+      opt.textContent = d;
+      if (d === currentDate) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = () => { if (sel.value) window.location.href = sel.value; };
+  }).catch(e => {
+    sel.innerHTML = '<option>日期加载失败</option>';
+  });
+})();
+</script>
+</body></html>
