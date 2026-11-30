@@ -16,6 +16,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-f
 nav ul{display:flex;justify-content:center;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--text);font-weight:600;padding:6px 14px;border-radius:20px;transition:.2s}
 nav a:hover{background:var(--accent);color:#fff}
+.date-nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.date-nav label{font-size:.9rem;font-weight:600;color:var(--muted)}
+.date-nav select{padding:6px 12px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.9rem;cursor:pointer}
 .section{background:var(--card);border-radius:20px;padding:28px;margin-bottom:28px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 .section h2{display:flex;align-items:center;gap:10px;font-size:1.5rem;margin-top:0}
 .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;color:#fff;background:var(--accent2)}
@@ -67,6 +70,10 @@ tr:hover{background:#f9fafb}
 <li><a href="#trend">品类趋势</a></li>
 <li><a href="#userTrend">用户关注趋势</a></li>
 </ul>
+<div class="date-nav">
+<label for="dateNav">📅 日期</label>
+<select id="dateNav"><option>加载中...</option></select>
+</div>
 </nav>
 
 <section id="brief" class="section">
@@ -150,7 +157,7 @@ tr:hover{background:#f9fafb}
 <tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966933" alt="" loading="lazy">捞火锅啊</td><td>武汉市多比特信息科技有限公司</td><td>益智</td><td>强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
 <tr><td class="rank">8</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967044" alt="" loading="lazy">吸管吸干海水</td><td>北京易趣互娱科技有限公司</td><td>益智</td><td>强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
 <tr><td class="rank">12</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966927" alt="" loading="lazy">砸墙模拟器手游</td><td>个人开发者</td><td>益智</td><td>新进榜且排名较高（12），可关注其素材与留存。</td></tr>
-<tr><td class="rank">16</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967071" alt="" loading="lazy">灾难模拟器游戏</td><td>-</td><td>益智</td><td>新进榜且排名较高（16），可关注其素材与留存。</td></tr>
+<tr><td class="rank">16</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967071" alt="" loading="lazy">灾难模拟器游戏</td><td>泰安市御游网络科技有限公司</td><td>益智</td><td>新进榜且排名较高（16），可关注其素材与留存。</td></tr>
 <tr><td class="rank">22</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966928" alt="" loading="lazy">动物搬搬砖</td><td>广州摩摩达科技有限公司</td><td>消除</td><td>消除品类新进榜，用户基数大、长线留存稳。 新进榜且排名较高（22），可关注其素材与留存。</td></tr>
 <tr><td class="rank">33</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966932" alt="" loading="lazy">拼图我最行</td><td>武汉多比特</td><td>益智</td><td>新进榜（排名 33），可观察后续上升势头。</td></tr>
 <tr><td class="rank">41</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966988" alt="" loading="lazy">勇闯千关</td><td>广州宝莉科技有限公司</td><td>益智</td><td>新进榜（排名 41），可观察后续上升势头。</td></tr>
@@ -383,5 +390,26 @@ function showNew7(id){
   document.getElementById('new7-' + id).classList.add('active');
   document.querySelectorAll('.sub-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
 }
+</script>
+<script>
+(function(){
+  const sel = document.getElementById('dateNav');
+  if (!sel) return;
+  fetch('dates.json').then(r => r.json()).then(dates => {
+    sel.innerHTML = '';
+    const currentPath = window.location.pathname.split('/').pop();
+    const currentDate = currentPath === '' || currentPath === 'index.html' ? dates[0] : currentPath.replace('.html', '');
+    dates.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d + '.html';
+      opt.textContent = d;
+      if (d === currentDate) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = () => { if (sel.value) window.location.href = sel.value; };
+  }).catch(e => {
+    sel.innerHTML = '<option>日期加载失败</option>';
+  });
+})();
 </script>
 </body></html>
