@@ -395,7 +395,7 @@ function showNew7(id){
 (function(){
   const sel = document.getElementById('dateNav');
   if (!sel) return;
-  fetch('dates.json').then(r => r.json()).then(dates => {
+  fetch('dates.json?t=' + Date.now()).then(r => r.json()).then(dates => {
     sel.innerHTML = '';
     const currentPath = window.location.pathname.split('/').pop();
     const currentDate = currentPath === '' || currentPath === 'index.html' ? dates[0] : currentPath.replace('.html', '');
