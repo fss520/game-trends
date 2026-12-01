@@ -47,7 +47,10 @@ tr:hover{background:#f9fafb}
 .brief-why{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px;flex:1}
 .brief-link a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:.2s;width:fit-content}
 .brief-link a:hover{background:var(--accent2);transform:translateX(2px)}
-.sub-nav{position:sticky;top:85px;z-index:100;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:8px 0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.section-header{position:sticky;top:85px;z-index:100;background:var(--card);padding-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.section-header h2{margin:0}
+.section-header p{margin:8px 0 0}
+.sub-nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding-top:4px}
 .sub-nav-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;transition:.2s}
 .sub-nav-btn:hover{background:#f3f4f6}
 .sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -126,6 +129,7 @@ tr:hover{background:#f9fafb}
 </div>
 </section>
 <section id="new7" class="section">
+<div class="section-header">
 <h2>🎮 最近 7 天新游</h2>
 <p style="color:var(--muted)">对比本期与 7 天前的人气榜和畅销榜，分别筛出新进榜产品。</p>
 <div class="sub-nav">
@@ -133,7 +137,7 @@ tr:hover{background:#f9fafb}
 <button class="sub-nav-btn" data-target="wx-pop" onclick="showNew7('wx-pop')">微小人气榜</button>
 <button class="sub-nav-btn" data-target="dy-sale" onclick="showNew7('dy-sale')">抖小畅销榜</button>
 <button class="sub-nav-btn" data-target="dy-pop" onclick="showNew7('dy-pop')">抖小人气榜</button>
-</div>
+</div></div>
 <div id="new7-wx-sale" class="new7-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th><th>机会点</th></tr></thead><tbody>
 <tr><td class="rank">4</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966958" alt="" loading="lazy">我叫MT：崛起</td><td>海南祺曜互动娱乐有限公司</td><td>卡牌</td><td>卡牌品类新面孔，可关注抽卡与变现设计。 强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
 <tr><td class="rank">8</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966930" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td><td>经营模拟品类新面孔，受众粘性较好。 强势新进榜（前 10），排名靠前，值得重点跟踪。</td></tr>
@@ -232,6 +236,7 @@ tr:hover{background:#f9fafb}
 </tbody></table></div>
 </section>
 <section id="top100" class="section">
+<div class="section-header">
 <h2> 微小 / 抖小 TOP100</h2>
 <p style="color:var(--muted)">数据日当天的微信、抖音小游戏畅销榜与人气榜前 100 名。</p>
 <div class="sub-nav">
@@ -239,7 +244,7 @@ tr:hover{background:#f9fafb}
 <button class="sub-nav-btn" data-target="wx-pop" onclick="showTop100('wx-pop')">微小人气TOP100</button>
 <button class="sub-nav-btn" data-target="dy-sale" onclick="showTop100('dy-sale')">抖小畅销TOP100</button>
 <button class="sub-nav-btn" data-target="dy-pop" onclick="showTop100('dy-pop')">抖小人气TOP100</button>
-</div>
+</div></div>
 <div id="top100-wx-sale" class="top100-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
 <tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34692328" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td></tr>
 <tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592330" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td>塔防</td></tr>
