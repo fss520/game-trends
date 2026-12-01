@@ -47,7 +47,10 @@ tr:hover{background:#f9fafb}
 .brief-why{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px;flex:1}
 .brief-link a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:.2s;width:fit-content}
 .brief-link a:hover{background:var(--accent2);transform:translateX(2px)}
-.sub-nav{position:sticky;top:85px;z-index:100;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:8px 0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.section-header{position:sticky;top:85px;z-index:100;background:var(--card);padding-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.section-header h2{margin:0}
+.section-header p{margin:8px 0 0}
+.sub-nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding-top:4px}
 .sub-nav-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;transition:.2s}
 .sub-nav-btn:hover{background:#f3f4f6}
 .sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -62,6 +65,7 @@ tr:hover{background:#f9fafb}
 <div class="container">
 <section id="top100" class="section active">
 
+<div class="section-header">
 <h2> 微小 / 抖小 TOP100</h2>
 <p style="color:var(--muted)">数据日当天的微信、抖音小游戏畅销榜与人气榜前 100 名。</p>
 <div class="sub-nav">
@@ -69,7 +73,7 @@ tr:hover{background:#f9fafb}
 <button class="sub-nav-btn" data-target="wx-pop" onclick="showTop100('wx-pop')">微小人气TOP100</button>
 <button class="sub-nav-btn" data-target="dy-sale" onclick="showTop100('dy-sale')">抖小畅销TOP100</button>
 <button class="sub-nav-btn" data-target="dy-pop" onclick="showTop100('dy-pop')">抖小人气TOP100</button>
-</div>
+</div></div>
 <div id="top100-wx-sale" class="top100-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
 <tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34692328" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td></tr>
 <tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592330" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td>塔防</td></tr>
