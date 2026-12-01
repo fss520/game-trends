@@ -47,7 +47,7 @@ tr:hover{background:#f9fafb}
 .brief-why{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px;flex:1}
 .brief-link a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:.2s;width:fit-content}
 .brief-link a:hover{background:var(--accent2);transform:translateX(2px)}
-.sub-nav{position:sticky;top:52px;z-index:60;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:8px 0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.sub-nav{position:sticky;top:56px;z-index:100;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:8px 0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .sub-nav-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;transition:.2s}
 .sub-nav-btn:hover{background:#f3f4f6}
 .sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -62,13 +62,15 @@ tr:hover{background:#f9fafb}
 <div class="container">
 <section id="top100" class="section active">
 
-<h2>🏆 微信 / 抖音小游戏畅销TOP100</h2>
-<p style="color:var(--muted)">数据日当天的微信、抖音小游戏畅销榜前 100 名。</p>
+<h2> 微小 / 抖小 TOP100</h2>
+<p style="color:var(--muted)">数据日当天的微信、抖音小游戏畅销榜与人气榜前 100 名。</p>
 <div class="sub-nav">
-<button class="sub-nav-btn active" data-target="wx" onclick="showTop100('wx')">微信小游戏畅销榜</button>
-<button class="sub-nav-btn" data-target="dy" onclick="showTop100('dy')">抖音小游戏畅销榜</button>
+<button class="sub-nav-btn active" data-target="wx-sale" onclick="showTop100('wx-sale')">微小畅销TOP100</button>
+<button class="sub-nav-btn" data-target="wx-pop" onclick="showTop100('wx-pop')">微小人气TOP100</button>
+<button class="sub-nav-btn" data-target="dy-sale" onclick="showTop100('dy-sale')">抖小畅销TOP100</button>
+<button class="sub-nav-btn" data-target="dy-pop" onclick="showTop100('dy-pop')">抖小人气TOP100</button>
 </div>
-<div id="top100-wx" class="top100-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
+<div id="top100-wx-sale" class="top100-tab active"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
 <tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34692328" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td></tr>
 <tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592330" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td>塔防</td></tr>
 <tr><td class="rank">3</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963367" alt="" loading="lazy">向末日开炮</td><td>大梦龙途</td><td>策略</td></tr>
@@ -170,7 +172,109 @@ tr:hover{background:#f9fafb}
 <tr><td class="rank">99</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34802486" alt="" loading="lazy">一拳超人：最强之男</td><td>（小游戏版发行）</td><td>放置</td></tr>
 <tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34602416" alt="" loading="lazy">巨兽战场</td><td>3K</td><td>策略</td></tr>
 </tbody></table></div>
-<div id="top100-dy" class="top100-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
+<div id="top100-wx-pop" class="top100-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
+<tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592327" alt="" loading="lazy">羊了个羊：星球</td><td>简游科技</td><td>休闲益智</td></tr>
+<tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966933" alt="" loading="lazy">捞火锅啊</td><td>武汉市多比特信息科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">3</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592326" alt="" loading="lazy">腾讯欢乐斗地主</td><td>深圳市腾讯计算机系统有限公司</td><td>斗地主</td></tr>
+<tr><td class="rank">4</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966159" alt="" loading="lazy">疯狂收杂物</td><td>广州尊悦文化发展有限公司</td><td>消除</td></tr>
+<tr><td class="rank">5</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34892765" alt="" loading="lazy">QQ经典农场</td><td>腾讯（自研）</td><td>女性经营</td></tr>
+<tr><td class="rank">6</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966824" alt="" loading="lazy">砸墙模拟器小游戏</td><td>厦门市途华投资有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">7</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965446" alt="" loading="lazy">甄嬛传：归来</td><td>深圳市拾光筑梦文化传媒有限公司</td><td>益智</td></tr>
+<tr><td class="rank">8</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967044" alt="" loading="lazy">吸管吸干海水</td><td>北京易趣互娱科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">9</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592325" alt="" loading="lazy">抓大鹅</td><td>青岛蓝飞</td><td>消除</td></tr>
+<tr><td class="rank">10</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34882438" alt="" loading="lazy">一箭又一箭</td><td>广州畅想</td><td>消除</td></tr>
+<tr><td class="rank">11</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/ia7RffyiaFQldtM8e8AbZtHBa2Q6XFdQ2xZ2jr7k9ib0WrjLcjd9iblKFy0tpgXgYr9lBPHunvTgGUpr4Jwn2FrX7f9ibmTTryrjMzsG3SAjVYQU/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">通关八百关</td><td>广州格子游戏科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">12</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963367" alt="" loading="lazy">向末日开炮</td><td>大梦龙途</td><td>策略</td></tr>
+<tr><td class="rank">13</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966412" alt="" loading="lazy">消了个球</td><td>广州卓白科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">14</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592343" alt="" loading="lazy">躺平发育</td><td>北京蜜獾</td><td>塔防</td></tr>
+<tr><td class="rank">15</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34762384" alt="" loading="lazy">开心消消乐</td><td>北京乐元素</td><td>消除</td></tr>
+<tr><td class="rank">16</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966927" alt="" loading="lazy">砸墙模拟器手游</td><td>个人开发者</td><td>益智</td></tr>
+<tr><td class="rank">17</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965900" alt="" loading="lazy">不停找找找</td><td>长沙指色网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">18</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34953115" alt="" loading="lazy">赵云与阿斗</td><td>北京蜜獾</td><td>塔防</td></tr>
+<tr><td class="rank">19</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592338" alt="" loading="lazy">贪吃蛇大作战</td><td>武汉微派网络科技有限公司</td><td>IO</td></tr>
+<tr><td class="rank">20</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966877" alt="" loading="lazy">几何大作战</td><td>厦门好鸟科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">21</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592337" alt="" loading="lazy">天天斗地主真人版</td><td>深圳市禅游科技股份有限公司</td><td>斗地主</td></tr>
+<tr><td class="rank">22</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/O01HROoNYv1AuGRSVWjFWcucee5J9Xr9U3O4vwmnNq8CzVdRwS3DJG3OkC9mUL2ZRJSs6GGGmU2qJpgibJpzMosyu6wNic67lyRFvBeiaCs5TY/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">烧心又烧脑</td><td>广州千雪信息科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">23</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966932" alt="" loading="lazy">拼图我最行</td><td>武汉多比特</td><td>益智</td></tr>
+<tr><td class="rank">24</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592341" alt="" loading="lazy">跳一跳</td><td>北京比特漫步科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">25</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966928" alt="" loading="lazy">动物搬搬砖</td><td>广州摩摩达科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">26</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592332" alt="" loading="lazy">欢乐麻将</td><td>深圳市腾讯计算机系统有限公司</td><td>麻将</td></tr>
+<tr><td class="rank">27</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592329" alt="" loading="lazy">浪漫餐厅</td><td>柠檬微趣</td><td>二合</td></tr>
+<tr><td class="rank">28</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592345" alt="" loading="lazy">天天象棋</td><td>深圳市腾讯天游科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">29</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966899" alt="" loading="lazy">开商店真实模拟</td><td>北京易趣互娱科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">30</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966850" alt="" loading="lazy">拆墙越狱模拟器</td><td>厦门数构网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">31</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34842350" alt="" loading="lazy">疯狂水世界</td><td>益世界</td><td>策略</td></tr>
+<tr><td class="rank">32</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592372" alt="" loading="lazy">猛鬼宿舍</td><td>北京蜜獾工坊娱乐文化有限公司</td><td>塔防</td></tr>
+<tr><td class="rank">33</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965626" alt="" loading="lazy">送小球回家</td><td>广州鲸彩网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">34</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34818118" alt="" loading="lazy">奔奔王国</td><td>点点互动</td><td>策略</td></tr>
+<tr><td class="rank">35</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964896" alt="" loading="lazy">盲盒搜打撤</td><td>深圳快乐游科技有限公司</td><td>射击</td></tr>
+<tr><td class="rank">36</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592481" alt="" loading="lazy">JJ象棋</td><td>竞技世界（成都）网络技术有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">37</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592350" alt="" loading="lazy">砖了个砖</td><td>简游科技</td><td>休闲益智</td></tr>
+<tr><td class="rank">38</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967071" alt="" loading="lazy">灾难模拟器游戏</td><td>泰安市御游网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">39</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34814636" alt="" loading="lazy">中国象棋大师</td><td>上海序言泽网络科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">40</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965627" alt="" loading="lazy">益智闯一关</td><td>广州尊悦文化发展有限公司</td><td>益智</td></tr>
+<tr><td class="rank">41</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34820282" alt="" loading="lazy">向往的生活</td><td>深圳必凡</td><td>二合</td></tr>
+<tr><td class="rank">42</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34642350" alt="" loading="lazy">五子棋</td><td>武汉市多比特信息科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">43</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966930" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td></tr>
+<tr><td class="rank">44</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592340" alt="" loading="lazy">鱼吃鱼</td><td>广州德道</td><td>IO</td></tr>
+<tr><td class="rank">45</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34902347" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td>二合</td></tr>
+<tr><td class="rank">46</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592330" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td>塔防</td></tr>
+<tr><td class="rank">47</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34602368" alt="" loading="lazy">汤姆猫跑酷</td><td>广州金科文化</td><td>跑酷</td></tr>
+<tr><td class="rank">48</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34819273" alt="" loading="lazy">我的花园世界</td><td>厦门摩多</td><td>女性经营</td></tr>
+<tr><td class="rank">49</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592483" alt="" loading="lazy">掼蛋</td><td>杭州边锋网络技术有限公司</td><td>扑克</td></tr>
+<tr><td class="rank">50</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34722331" alt="" loading="lazy">打个螺丝</td><td>广州尊悦</td><td>螺丝</td></tr>
+<tr><td class="rank">51</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966855" alt="" loading="lazy">解压超解压</td><td>广州小贝科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">52</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964864" alt="" loading="lazy">超级粉末模拟器</td><td>河北不等式网络科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">53</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34742328" alt="" loading="lazy">猪了个猪</td><td>杭州同趣</td><td>消除</td></tr>
+<tr><td class="rank">54</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34922892" alt="" loading="lazy">消消水果</td><td>海南米柚网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">55</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965272" alt="" loading="lazy">指尖快消</td><td>厦门营火科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">56</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34817273" alt="" loading="lazy">梦幻消除战</td><td>喜扑游戏</td><td>二合</td></tr>
+<tr><td class="rank">57</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966591" alt="" loading="lazy">罗布自行车跑酷</td><td>厦门山那边网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">58</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963517" alt="" loading="lazy">模拟城市：我是市长</td><td>广州岂动网络科技有限公司</td><td>经营</td></tr>
+<tr><td class="rank">59</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592558" alt="" loading="lazy">大掼蛋（腾讯）</td><td>深圳市腾讯计算机系统有限公司</td><td>扑克</td></tr>
+<tr><td class="rank">60</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592465" alt="" loading="lazy">双人竞技场</td><td>个人开发者</td><td>休闲</td></tr>
+<tr><td class="rank">61</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967073" alt="" loading="lazy">王牌消泡泡</td><td>上海熙晔网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">62</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592324" alt="" loading="lazy">元梦之星</td><td>IEG</td><td>休闲</td></tr>
+<tr><td class="rank">63</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967019" alt="" loading="lazy">星期六魔王</td><td>厦门魔兔网络科技有限公司</td><td>模拟经营</td></tr>
+<tr><td class="rank">64</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964411" alt="" loading="lazy">造个大英雄</td><td>厦门凯斌信息科技有限公司</td><td>塔防</td></tr>
+<tr><td class="rank">65</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34702348" alt="" loading="lazy">俄罗斯方块拼图</td><td>广州京游</td><td>消除</td></tr>
+<tr><td class="rank">66</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966372" alt="" loading="lazy">整理师竞争</td><td>武汉多趣信息技术有限公司</td><td>益智</td></tr>
+<tr><td class="rank">67</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964764" alt="" loading="lazy">上个了车</td><td>广州指望科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">68</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966270" alt="" loading="lazy">的确很烧脑</td><td>福州中恒乐游网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">69</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592356" alt="" loading="lazy">腾讯桌球</td><td>深圳市腾讯计算机系统有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">70</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592353" alt="" loading="lazy">微乐四川麻将</td><td>家乡互动(厦门)网络科技有限公司</td><td>麻将</td></tr>
+<tr><td class="rank">71</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34815732" alt="" loading="lazy">倒水杯</td><td>广州尊悦</td><td>益智</td></tr>
+<tr><td class="rank">72</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34967046" alt="" loading="lazy">董小姐的十段恋爱</td><td>广州赋辰科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">73</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966988" alt="" loading="lazy">勇闯千关</td><td>广州宝莉科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">74</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34932345" alt="" loading="lazy">一找一个准</td><td>长沙指米网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">75</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34964827" alt="" loading="lazy">脑洞超级达人</td><td>广州千雪信息科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">76</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963755" alt="" loading="lazy">看谁先上车</td><td>长沙四五互娱网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">77</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963907" alt="" loading="lazy">工匠小能手</td><td>深圳动能无线</td><td>二合</td></tr>
+<tr><td class="rank">78</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966067" alt="" loading="lazy">找不到鸭</td><td>上海迪果网络科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">79</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34902404" alt="" loading="lazy">使命召唤手游</td><td>腾讯</td><td>射击</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34821029" alt="" loading="lazy">修勾逃生巨人危机</td><td>深圳掌上方</td><td>射击</td></tr>
+<tr><td class="rank">81</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34892825" alt="" loading="lazy">俄罗斯方块豪华版</td><td>厦门风领</td><td>消除</td></tr>
+<tr><td class="rank">82</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963436" alt="" loading="lazy">解压闯一关</td><td>广州尊悦</td><td>消除</td></tr>
+<tr><td class="rank">83</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592351" alt="" loading="lazy">地铁跑酷</td><td>深圳市创梦天地科技有限公司</td><td>跑酷</td></tr>
+<tr><td class="rank">84</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592348" alt="" loading="lazy">微乐捉鸡麻将</td><td>家乡互动(厦门)网络科技有限公司</td><td>麻将</td></tr>
+<tr><td class="rank">85</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34952912" alt="" loading="lazy">这绳子真绕</td><td>上海止零</td><td>消除</td></tr>
+<tr><td class="rank">86</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966929" alt="" loading="lazy">拆墙模拟器手游</td><td>个人开发者</td><td>益智</td></tr>
+<tr><td class="rank">87</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592474" alt="" loading="lazy">疯狂快车手</td><td>深圳引力乐园</td><td>休闲</td></tr>
+<tr><td class="rank">88</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34822878" alt="" loading="lazy">疯狂的俄罗斯方块</td><td>长沙探娱</td><td>消除</td></tr>
+<tr><td class="rank">89</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34692328" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td></tr>
+<tr><td class="rank">90</td><td><img class="game-icon" src="https://mmbiz.qpic.cn/mmbiz_png/scmp15nico9YBFmJok2WGATFNeF2RzkgZNNkGWQ0lr8gN0KlSWyjHynicrVUG2e7xkiasD84qI8ZYSrgq1SoX3picTkribYYg0SIBFc0lFqKq2o8/640?wx_fmt=png&wxfrom=200" alt="" loading="lazy">疯狂解个压</td><td>-</td><td>益智</td></tr>
+<tr><td class="rank">91</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965814" alt="" loading="lazy">解压超给力</td><td>深圳市乐游戏科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">92</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592363" alt="" loading="lazy">雀神广东麻将</td><td>上海锋兮网络科技有限公司</td><td>麻将</td></tr>
+<tr><td class="rank">93</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965390" alt="" loading="lazy">我带头冲锋</td><td>厦门凯斌信息科技有限公司</td><td>割草</td></tr>
+<tr><td class="rank">94</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34953224" alt="" loading="lazy">心跳陷落</td><td>苏州好玩友</td><td>女性</td></tr>
+<tr><td class="rank">95</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34966931" alt="" loading="lazy">转盘拼豆</td><td>武汉昀路安洋信息技术有限公司</td><td>益智</td></tr>
+<tr><td class="rank">96</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34692358" alt="" loading="lazy">我的休闲时光</td><td>广州随玩科技有限公司</td><td>经营</td></tr>
+<tr><td class="rank">97</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34963336" alt="" loading="lazy">五子棋达人</td><td>深圳市一锋科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">98</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592496" alt="" loading="lazy">迷你枪战精英</td><td>海南萌星科技有限公司</td><td>射击</td></tr>
+<tr><td class="rank">99</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34592478" alt="" loading="lazy">台球王者</td><td>深圳市霖沐互娱科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=wx_minigame&app=34965519" alt="" loading="lazy">毛线通关</td><td>成都木木互娱科技有限公司</td><td>消除</td></tr>
+</tbody></table></div>
+<div id="top100-dy-sale" class="top100-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
 <tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822487" alt="" loading="lazy">疯狂水世界</td><td>益世界</td><td>策略</td></tr>
 <tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812543" alt="" loading="lazy">三国：冰河时代</td><td>途游</td><td>策略</td></tr>
 <tr><td class="rank">3</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963117" alt="" loading="lazy">镇邪人</td><td>三七集团</td><td>休闲</td></tr>
@@ -271,6 +375,108 @@ tr:hover{background:#f9fafb}
 <tr><td class="rank">98</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34819145" alt="" loading="lazy">最强斗王</td><td>广州乐玩</td><td>卡牌</td></tr>
 <tr><td class="rank">99</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963094" alt="" loading="lazy">家园防御战</td><td>长沙市创艺工场数码技术有限公司</td><td>塔防</td></tr>
 <tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34817087" alt="" loading="lazy">元气蛋蛋王</td><td>深圳澎云科技有限公司</td><td>塔防</td></tr>
+</tbody></table></div>
+<div id="top100-dy-pop" class="top100-tab"><table><thead><tr><th>排名</th><th>游戏</th><th>开发商</th><th>品类</th></tr></thead><tbody>
+<tr><td class="rank">1</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812511" alt="" loading="lazy">羊了个羊：星球</td><td>简游科技</td><td>休闲益智</td></tr>
+<tr><td class="rank">2</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812404" alt="" loading="lazy">抓大鹅</td><td>青岛蓝飞</td><td>消除</td></tr>
+<tr><td class="rank">3</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967089" alt="" loading="lazy">休闲大闯关</td><td>重庆斐爵科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">4</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822487" alt="" loading="lazy">疯狂水世界</td><td>益世界</td><td>策略</td></tr>
+<tr><td class="rank">5</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966303" alt="" loading="lazy">挑战赛合辑</td><td>成都畅游宇宙科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">6</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965588" alt="" loading="lazy">甄嬛传：归来</td><td>深圳市拾光筑梦文化传媒有限公司</td><td>1</td></tr>
+<tr><td class="rank">7</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34952894" alt="" loading="lazy">赵云与阿斗</td><td>北京蜜獾</td><td>塔防</td></tr>
+<tr><td class="rank">8</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967068" alt="" loading="lazy">开心咕卡</td><td>珠海树帜信息科技有限公司</td><td>收纳整理</td></tr>
+<tr><td class="rank">9</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34922325" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td>二合</td></tr>
+<tr><td class="rank">10</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812517" alt="" loading="lazy">躺平发育</td><td>北京蜜獾</td><td>塔防</td></tr>
+<tr><td class="rank">11</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812506" alt="" loading="lazy">浪漫餐厅</td><td>柠檬微趣</td><td>二合</td></tr>
+<tr><td class="rank">12</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822805" alt="" loading="lazy">多乐升级</td><td>北京蓝色创想网络科技有限责任公司</td><td>斗地主</td></tr>
+<tr><td class="rank">13</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965898" alt="" loading="lazy">十万八千里</td><td>上海阳笙信息技术服务有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">14</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812516" alt="" loading="lazy">贪吃蛇大作战</td><td>武汉微派网络科技有限公司</td><td>IO</td></tr>
+<tr><td class="rank">15</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967090" alt="" loading="lazy">不要跌落</td><td>广州指游君科技有限公司</td><td>冒险</td></tr>
+<tr><td class="rank">16</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34817758" alt="" loading="lazy">梦幻消除战</td><td>喜扑游戏</td><td>二合</td></tr>
+<tr><td class="rank">17</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34816102" alt="" loading="lazy">指尖快消</td><td>厦门营火科技有限公司</td><td>寻物</td></tr>
+<tr><td class="rank">18</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966923" alt="" loading="lazy">速通脑洞王</td><td>深圳市烽镞互娱科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">19</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34892396" alt="" loading="lazy">我不是菜鸟</td><td>重庆苍玄科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">20</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812812" alt="" loading="lazy">极速赛车向前冲</td><td>深圳市益欣网络科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">21</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34923088" alt="" loading="lazy">象棋达人</td><td>深圳市一锋科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">22</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965743" alt="" loading="lazy">吃碰大消除</td><td>厦门登游科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">23</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34813690" alt="" loading="lazy">猛鬼宿舍</td><td>北京蜜獾工坊娱乐文化有限公司</td><td>塔防</td></tr>
+<tr><td class="rank">24</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34817084" alt="" loading="lazy">蛋仔派对</td><td>网易(杭州)网络有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">25</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34819237" alt="" loading="lazy">向往的生活</td><td>深圳必凡</td><td>二合</td></tr>
+<tr><td class="rank">26</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34852482" alt="" loading="lazy">染色迷宫</td><td>天津能量工坊科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">27</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34962853" alt="" loading="lazy">解题超轻松</td><td>广州冰尔信息科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">28</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34818421" alt="" loading="lazy">奔奔王国</td><td>点点互动</td><td>策略</td></tr>
+<tr><td class="rank">29</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964499" alt="" loading="lazy">梦回甄嬛传</td><td>广州擎迅网络科技有限公司</td><td>女性</td></tr>
+<tr><td class="rank">30</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812551" alt="" loading="lazy">天天台球</td><td>北京豪腾创想科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">31</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964878" alt="" loading="lazy">暴爽征途</td><td>重庆苍玄科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">32</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812507" alt="" loading="lazy">向僵尸开炮</td><td>大梦龙途</td><td>塔防</td></tr>
+<tr><td class="rank">33</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966934" alt="" loading="lazy">涡轮螺旋桨飞行模拟</td><td>北京安思科技发展有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">34</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966885" alt="" loading="lazy">盒子解谜</td><td>上海阳笙信息技术服务有限公司</td><td>解谜</td></tr>
+<tr><td class="rank">35</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34813355" alt="" loading="lazy">黑洞入侵</td><td>上海福渡网络科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">36</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966582" alt="" loading="lazy">开心找不停</td><td>广州池骋网络科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">37</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34912410" alt="" loading="lazy">时尚百货城</td><td>爱的番茄</td><td>女性经营</td></tr>
+<tr><td class="rank">38</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966774" alt="" loading="lazy">我在古代有座城</td><td>海南臻友网络科技有限公司</td><td>经营</td></tr>
+<tr><td class="rank">39</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812557" alt="" loading="lazy">狙击外星人</td><td>厦门营火</td><td>射击</td></tr>
+<tr><td class="rank">40</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967065" alt="" loading="lazy">开局就疯</td><td>重庆苍玄科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">41</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822808" alt="" loading="lazy">造化仙府</td><td>途游</td><td>策略</td></tr>
+<tr><td class="rank">42</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822340" alt="" loading="lazy">火柴人逆袭</td><td>深圳市指天椒科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">43</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964127" alt="" loading="lazy">王牌射手</td><td>北京伟恩无限信息技术有限公司</td><td>1</td></tr>
+<tr><td class="rank">44</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964064" alt="" loading="lazy">向末日开炮</td><td>大梦龙途</td><td>策略</td></tr>
+<tr><td class="rank">45</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967067" alt="" loading="lazy">闯关无止境</td><td>杭州保时米智能技术有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">46</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34816136" alt="" loading="lazy">三国杀</td><td>杭州游卡</td><td>桌游</td></tr>
+<tr><td class="rank">47</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966937" alt="" loading="lazy">这一关坑超多呀</td><td>成都之牧互动网络科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">48</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34892752" alt="" loading="lazy">救救我鸭</td><td>北京途悦</td><td>螺丝</td></tr>
+<tr><td class="rank">49</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812568" alt="" loading="lazy">五子棋达人</td><td>深圳市一锋科技有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">50</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822800" alt="" loading="lazy">掼蛋</td><td>杭州边锋网络技术有限公司</td><td>扑克</td></tr>
+<tr><td class="rank">51</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34819038" alt="" loading="lazy">我的花园世界</td><td>厦门摩多</td><td>女性经营</td></tr>
+<tr><td class="rank">52</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966876" alt="" loading="lazy">仔仔派对跑酷之星</td><td>厦门修邦信息科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">53</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967091" alt="" loading="lazy">从零到富</td><td>成都畅游宇宙科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">54</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966763" alt="" loading="lazy">暖伴时光</td><td>成都布尔凯索科技有限公司</td><td>模拟经营</td></tr>
+<tr><td class="rank">55</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34820407" alt="" loading="lazy">修勾逃生巨人危机</td><td>深圳掌上方</td><td>射击</td></tr>
+<tr><td class="rank">56</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965500" alt="" loading="lazy">别拆我台</td><td>青岛汇研互娱网络科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">57</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966299" alt="" loading="lazy">不服就别玩</td><td>成都手盟网络科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">58</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34952483" alt="" loading="lazy">蛋仔乐园跑酷</td><td>厦门流萤之夏网络科技有限公司</td><td>跑酷</td></tr>
+<tr><td class="rank">59</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812508" alt="" loading="lazy">四季合合</td><td>青岛蓝飞</td><td>二合</td></tr>
+<tr><td class="rank">60</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963220" alt="" loading="lazy">超自然行动组</td><td>巨人网络（自研）</td><td>MMORPG</td></tr>
+<tr><td class="rank">61</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34902373" alt="" loading="lazy">佛系消消消</td><td>厦门行上网络</td><td>消除</td></tr>
+<tr><td class="rank">62</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967066" alt="" loading="lazy">藏挺深啊</td><td>海南聚合网络科技有限公司</td><td>解谜</td></tr>
+<tr><td class="rank">63</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34818110" alt="" loading="lazy">狱国争霸</td><td>北京豪腾</td><td>策略</td></tr>
+<tr><td class="rank">64</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34892819" alt="" loading="lazy">你脑洞真棒</td><td>深圳海草科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">65</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965834" alt="" loading="lazy">悟空别走</td><td>湖南中昱智云物联科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">66</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812513" alt="" loading="lazy">JJ象棋</td><td>竞技世界（成都）网络技术有限公司</td><td>棋类</td></tr>
+<tr><td class="rank">67</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34892815" alt="" loading="lazy">多乐掼蛋</td><td>北京蓝色创想网络科技有限责任公司</td><td>扑克</td></tr>
+<tr><td class="rank">68</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812405" alt="" loading="lazy">灵画师</td><td>波克</td><td>开箱</td></tr>
+<tr><td class="rank">69</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34953272" alt="" loading="lazy">勇者乱斗</td><td>杭州电魂</td><td>自走棋</td></tr>
+<tr><td class="rank">70</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812528" alt="" loading="lazy">砖了个砖</td><td>简游科技</td><td>休闲益智</td></tr>
+<tr><td class="rank">71</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965707" alt="" loading="lazy">疯狂大卖场</td><td>厦门真嘟假嘟网络科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">72</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965318" alt="" loading="lazy">动动大脑汁</td><td>深圳市欢乐畅玩科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">73</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965029" alt="" loading="lazy">喵骑战域</td><td>北京优路互娱科技有限公司</td><td>放置挂机</td></tr>
+<tr><td class="rank">74</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34822599" alt="" loading="lazy">多乐中国象棋</td><td>北京蓝色创想网络科技有限责任公司</td><td>棋类</td></tr>
+<tr><td class="rank">75</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34923271" alt="" loading="lazy">整顿职场模拟器</td><td>个人开发者</td><td>1</td></tr>
+<tr><td class="rank">76</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34815494" alt="" loading="lazy">超能下蛋鸭</td><td>波克</td><td>卡牌</td></tr>
+<tr><td class="rank">77</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964605" alt="" loading="lazy">看谁先上车</td><td>长沙四五互娱网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">78</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34815162" alt="" loading="lazy">音悦节奏球</td><td>厦门真嘟假嘟</td><td>音乐</td></tr>
+<tr><td class="rank">79</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964645" alt="" loading="lazy">跑酷乐园游戏</td><td>厦门傅斯网络科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">80</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963778" alt="" loading="lazy">小人大作战</td><td>重庆云威科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">81</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34962773" alt="" loading="lazy">全民跑酷漂移游戏</td><td>厦门益点网络科技有限公司</td><td>休闲</td></tr>
+<tr><td class="rank">82</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963810" alt="" loading="lazy">这关消一消</td><td>福州联创乐游网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">83</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965684" alt="" loading="lazy">再闯这一关</td><td>广州小贝科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">84</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965034" alt="" loading="lazy">这局有点秀</td><td>广州池骋网络科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">85</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34952476" alt="" loading="lazy">开局躲起来</td><td>成都初心</td><td>塔防</td></tr>
+<tr><td class="rank">86</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967069" alt="" loading="lazy">英雄召唤行动</td><td>厦门索润网络科技有限公司</td><td>超休闲</td></tr>
+<tr><td class="rank">87</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34902852" alt="" loading="lazy">霓虹骑手</td><td>天津津版数融传媒有限公司</td><td>1</td></tr>
+<tr><td class="rank">88</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34818957" alt="" loading="lazy">兵器王者</td><td>青岛蓝飞互娱科技股份有限公司</td><td>放置</td></tr>
+<tr><td class="rank">89</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965470" alt="" loading="lazy">永不言弃：镜世界</td><td>重庆黑耀智能科技研究院有限公司</td><td>1</td></tr>
+<tr><td class="rank">90</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34902346" alt="" loading="lazy">汤姆猫跑酷</td><td>广州金科文化</td><td>跑酷</td></tr>
+<tr><td class="rank">91</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34816616" alt="" loading="lazy">爆裂守卫</td><td>邯郸空岛科技有限公司</td><td>对战</td></tr>
+<tr><td class="rank">92</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966264" alt="" loading="lazy">我就是传说</td><td>重庆苍玄科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">93</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34967092" alt="" loading="lazy">找茬我最劲</td><td>快点文化传播（上海）有限公司</td><td>找茬</td></tr>
+<tr><td class="rank">94</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34966239" alt="" loading="lazy">就你眼神好</td><td>北京起跃文化有限公司</td><td>1</td></tr>
+<tr><td class="rank">95</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34952387" alt="" loading="lazy">高智商过关</td><td>厦门市晨曦光年科技有限公司</td><td>1</td></tr>
+<tr><td class="rank">96</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34965897" alt="" loading="lazy">这关超级消</td><td>长沙指色网络科技有限公司</td><td>消除</td></tr>
+<tr><td class="rank">97</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963473" alt="" loading="lazy">脑子挺好的</td><td>武汉市掌上乐玩科技有限公司</td><td>益智</td></tr>
+<tr><td class="rank">98</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34812505" alt="" loading="lazy">每天数独</td><td>深圳三百斤</td><td>休闲益智</td></tr>
+<tr><td class="rank">99</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34964950" alt="" loading="lazy">碰撞飞车模拟</td><td>厦门妙游生花信息科技有限公司</td><td>模拟器</td></tr>
+<tr><td class="rank">100</td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=dy_minigame&app=34963906" alt="" loading="lazy">逃生指南</td><td>广州童梦岛科技有限公司</td><td>跑酷</td></tr>
 </tbody></table></div>
 
 </section>
