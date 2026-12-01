@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>微信 / 抖音小游戏畅销榜 TOP100 · 2026-11-30</title>
+<title>微信 / 抖音小游戏畅销TOP100 · 2026-11-30</title>
 <style>
 :root{--bg:#f3f7ff;--card:#ffffff;--accent:#ff7a45;--accent2:#7c4dff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--success:#10b981;--warning:#f59e0b;}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ tr:hover{background:#f9fafb}
 .brief-why{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:14px;flex:1}
 .brief-link a{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:20px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:.2s;width:fit-content}
 .brief-link a:hover{background:var(--accent2);transform:translateX(2px)}
-.sub-nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.sub-nav{position:sticky;top:50px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:8px 0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .sub-nav-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:600;cursor:pointer;transition:.2s}
 .sub-nav-btn:hover{background:#f3f4f6}
 .sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -62,7 +62,7 @@ tr:hover{background:#f9fafb}
 <div class="container">
 <section id="top100" class="section active">
 
-<h2>🏆 微信 / 抖音小游戏畅销榜 TOP100</h2>
+<h2>🏆 微信 / 抖音小游戏畅销TOP100</h2>
 <p style="color:var(--muted)">数据日当天的微信、抖音小游戏畅销榜前 100 名。</p>
 <div class="sub-nav">
 <button class="sub-nav-btn active" data-target="wx" onclick="showTop100('wx')">微信小游戏畅销榜</button>
