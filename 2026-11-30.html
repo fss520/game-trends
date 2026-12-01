@@ -56,6 +56,7 @@ tr:hover{background:#f9fafb}
 .cat-nav-btn{padding:6px 12px;border-radius:16px;border:1px solid var(--border);background:#f9fafb;color:var(--text);font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
 .cat-nav-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .sub-nav-btn:hover{background:#f3f4f6}
+thead th{position:sticky;top:180px;z-index:90;background:#f9fafb;box-shadow:0 2px 4px rgba(0,0,0,.05)}
 .sub-nav-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .new7-tab{display:none}
 .new7-tab.active{display:block}
@@ -662,19 +663,19 @@ tr:hover{background:#f9fafb}
 <h2>️ 素材榜</h2>
 <p style="color:var(--muted)">基于 buy_material / total 日榜整理，按品类分组。同一游戏多个素材包已合并，渠道列显示该游戏在 buy_material 以外的上架平台。</p>
 <div class="cat-nav">
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-策略').scrollIntoView({behavior:'smooth', block:'start'})">策略</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-塔防').scrollIntoView({behavior:'smooth', block:'start'})">塔防</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-其他').scrollIntoView({behavior:'smooth', block:'start'})">其他</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-消除').scrollIntoView({behavior:'smooth', block:'start'})">消除</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-二合').scrollIntoView({behavior:'smooth', block:'start'})">二合</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-回合制').scrollIntoView({behavior:'smooth', block:'start'})">回合制</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-女性经营').scrollIntoView({behavior:'smooth', block:'start'})">女性经营</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-MMORPG').scrollIntoView({behavior:'smooth', block:'start'})">MMORPG</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-放置').scrollIntoView({behavior:'smooth', block:'start'})">放置</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-经营').scrollIntoView({behavior:'smooth', block:'start'})">经营</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-卡牌').scrollIntoView({behavior:'smooth', block:'start'})">卡牌</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-开箱').scrollIntoView({behavior:'smooth', block:'start'})">开箱</button>
-<button class="cat-nav-btn" onclick="document.getElementById('mat-cat-养成').scrollIntoView({behavior:'smooth', block:'start'})">养成</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-策略')">策略</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-塔防')">塔防</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-其他')">其他</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-消除')">消除</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-二合')">二合</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-回合制')">回合制</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-女性经营')">女性经营</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-MMORPG')">MMORPG</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-放置')">放置</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-经营')">经营</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-卡牌')">卡牌</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-开箱')">开箱</button>
+<button class="cat-nav-btn" onclick="scrollToCat('mat-cat-养成')">养成</button>
 </div>
 </div>
 <table><thead><tr><th>品类</th><th>游戏</th><th>开发商</th><th>渠道</th><th>素材包</th><th>最高榜次</th><th title="括号内为各素材包分数，总和为该品类素材量">素材量</th></tr></thead><tbody>
@@ -835,6 +836,14 @@ function showTop100(id){
   document.querySelectorAll('.top100-tab').forEach(el => el.classList.remove('active'));
   document.getElementById('top100-' + id).classList.add('active');
   document.querySelectorAll('.sub-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === id));
+}
+function scrollToCat(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var header = document.querySelector('#material .section-header');
+  var offset = 80 + (header ? header.offsetHeight : 140) + 10;
+  var y = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({top: y, behavior: 'smooth'});
 }
 </script>
 <script>
