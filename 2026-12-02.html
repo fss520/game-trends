@@ -903,6 +903,8 @@ function scrollToCat(id){
         });
       }
       updateMatHeaderTops();
+      setTimeout(updateMatHeaderTops, 0);
+      setTimeout(updateMatHeaderTops, 500);
       window.addEventListener('load', updateMatHeaderTops);
       window.addEventListener('resize', updateMatHeaderTops);
     })();
