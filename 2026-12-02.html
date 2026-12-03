@@ -883,13 +883,16 @@ function scrollToCat(id){
     });
     })();
     document.querySelectorAll('section table').forEach(t=>{
-      const w = document.createElement('div');
-      w.className = 'table-wrap';
-      w.style.overflowX = 'auto';
-      w.style.webkitOverflowScrolling = 'touch';
-      t.parentNode.insertBefore(w, t);
-      w.appendChild(t);
-    });
+          const sec = t.closest('section');
+          if (sec && sec.id === 'material') {
+            const w = document.createElement('div');
+            w.className = 'table-wrap';
+            w.style.overflowX = 'auto';
+            w.style.webkitOverflowScrolling = 'touch';
+            t.parentNode.insertBefore(w, t);
+            w.appendChild(t);
+          }
+        });
     (function(){
       document.querySelectorAll('section').forEach(sec => {
         const header = sec.querySelector('.section-header');
