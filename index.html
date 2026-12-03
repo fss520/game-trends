@@ -907,6 +907,10 @@ function scrollToCat(id){
       setTimeout(updateMatHeaderTops, 500);
       window.addEventListener('load', updateMatHeaderTops);
       window.addEventListener('resize', updateMatHeaderTops);
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(updateMatHeaderTops);
+        document.querySelectorAll('.section-header').forEach(h => ro.observe(h));
+      }
     })();
     </script>
 </body></html>
