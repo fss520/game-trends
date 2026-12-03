@@ -76,7 +76,6 @@ thead th{position:sticky;top:var(--mat-header-top);z-index:90;background:#f9fafb
 .opp-popup .opp-title{font-weight:700;font-size:1.1rem;margin-bottom:10px;padding-right:24px}
 .opp-popup .opp-body{color:var(--text);line-height:1.6;font-size:.95rem}
 #new7 tbody tr[data-opp]{cursor:pointer}
-#material thead th{position:static}
 @media (max-width: 768px) {
 .container{padding:12px}
 header{padding:24px 0 18px}
@@ -907,17 +906,7 @@ function scrollToCat(id){
       sel.innerHTML = '<option>日期加载失败</option>';
     });
     })();
-    document.querySelectorAll('section table').forEach(t=>{
-          const sec = t.closest('section');
-          if (sec && sec.id === 'material') {
-            const w = document.createElement('div');
-            w.className = 'table-wrap';
-            w.style.overflowX = 'auto';
-            w.style.webkitOverflowScrolling = 'touch';
-            t.parentNode.insertBefore(w, t);
-            w.appendChild(t);
-          }
-        });
+    // 表格不再自动包 table-wrap，以保证 thead 的 sticky 在桌面端/手机端都正常
     (function(){
       function updateMatHeaderTops() {
         document.querySelectorAll('section').forEach(sec => {
