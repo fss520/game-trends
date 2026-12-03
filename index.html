@@ -894,12 +894,17 @@ function scrollToCat(id){
           }
         });
     (function(){
-      document.querySelectorAll('section').forEach(sec => {
-        const header = sec.querySelector('.section-header');
-        if (header) {
-          sec.style.setProperty('--mat-header-top', (header.offsetHeight + 4) + 'px');
-        }
-      });
+      function updateMatHeaderTops() {
+        document.querySelectorAll('section').forEach(sec => {
+          const header = sec.querySelector('.section-header');
+          if (header) {
+            sec.style.setProperty('--mat-header-top', (header.offsetHeight + 4) + 'px');
+          }
+        });
+      }
+      updateMatHeaderTops();
+      window.addEventListener('load', updateMatHeaderTops);
+      window.addEventListener('resize', updateMatHeaderTops);
     })();
     </script>
 </body></html>
