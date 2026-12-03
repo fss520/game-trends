@@ -114,14 +114,13 @@ th,td{padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #material table,#material tbody,#material tr{display:block}
 #material thead{display:none}
 #material tr.cat-header{background:#f3f4f6;border-radius:8px;padding:6px 10px;margin:10px 0 4px;font-weight:700;color:var(--accent2)}
-#material tr:not(.cat-header){display:flex;flex-wrap:wrap;justify-content:space-around;border-bottom:1px solid var(--border);padding:10px 0}
+#material tr:not(.cat-header){border-bottom:1px solid var(--border);padding:10px 0}
 #material td{display:block;border:none;padding:2px 0;white-space:normal;overflow:visible}
 #material td .game-icon{display:none}
-#material td:nth-child(1){flex:0 0 100%;font-weight:700;font-size:.95rem;color:var(--accent)}
-#material td:nth-child(2){flex:0 0 100%;font-size:.8rem;color:var(--muted);margin-bottom:4px}
-#material td:nth-child(3){flex:0 0 100%;margin-bottom:6px}
-#material td:nth-child(3):empty{display:none}
-#material td:nth-child(4),#material td:nth-child(5),#material td:nth-child(6){flex:0 0 auto;min-width:52px;text-align:center;font-size:.85rem}
+#material td:nth-child(1){font-weight:700;font-size:.95rem;color:var(--accent)}
+#material td:nth-child(2){font-size:.8rem;color:var(--muted);margin-bottom:4px}
+#material td:nth-child(3){margin-bottom:6px}
+#material td:nth-child(4),#material td:nth-child(5),#material td:nth-child(6){display:inline-block;width:32%;text-align:center;font-size:.85rem;vertical-align:top}
 #material td:nth-child(4)::before{content:"素材包";display:block;font-size:.6rem;color:var(--muted)}
 #material td:nth-child(5)::before{content:"最高榜次";display:block;font-size:.6rem;color:var(--muted)}
 #material td:nth-child(6)::before{content:"素材量";display:block;font-size:.6rem;color:var(--muted)}
