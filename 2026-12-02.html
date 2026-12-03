@@ -898,7 +898,8 @@ function scrollToCat(id){
         document.querySelectorAll('section').forEach(sec => {
           const header = sec.querySelector('.section-header');
           if (header) {
-            sec.style.setProperty('--mat-header-top', header.offsetHeight + 'px');
+            const headerTop = parseInt(getComputedStyle(header).top, 10) || 0;
+            sec.style.setProperty('--mat-header-top', (headerTop + header.offsetHeight) + 'px');
           }
         });
       }
