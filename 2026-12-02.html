@@ -911,6 +911,17 @@ function scrollToCat(id){
         const ro = new ResizeObserver(updateMatHeaderTops);
         document.querySelectorAll('.section-header').forEach(h => ro.observe(h));
       }
+      // 防止字体加载导致 section-header 高度变化后未重算
+      (function(){
+        let lastHeights = '';
+        const iv = setInterval(() => {
+          updateMatHeaderTops();
+          const cur = Array.from(document.querySelectorAll('.section-header')).map(h => h.offsetHeight).join(',');
+          if (cur === lastHeights) { clearInterval(iv); }
+          lastHeights = cur;
+        }, 300);
+        setTimeout(() => clearInterval(iv), 3000);
+      })();
     })();
     </script>
 </body></html>
