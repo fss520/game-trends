@@ -67,6 +67,25 @@ thead th{position:sticky;top:200px;z-index:90;background:#f9fafb;box-shadow:0 2p
 .top100-tab{display:none}
 .top100-tab.active{display:block}
 .channel-tag{display:inline-block;padding:2px 8px;border-radius:10px;background:#eef2ff;color:#4f46e5;font-size:.75rem;font-weight:600;margin-right:4px;white-space:nowrap}
+@media (max-width: 768px) {
+.container{padding:12px}
+header{padding:24px 0 18px}
+header h1{font-size:1.8rem}
+nav{position:static;padding:8px 0}
+nav ul{gap:10px}
+nav a{padding:5px 10px;font-size:.85rem}
+.date-nav{margin:8px 0 0;width:100%;justify-content:center}
+.section{padding:18px;margin-bottom:18px}
+.section h2{font-size:1.2rem}
+.section-header{top:0;padding-bottom:6px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.sub-nav{margin-top:10px}
+.sub-nav-btn,.cat-nav-btn{padding:6px 10px;font-size:.78rem;border-radius:14px}
+.cat-nav{max-height:96px}
+table{font-size:.85rem}
+th,td{padding:8px 6px}
+.game-icon{width:22px;height:22px;margin-right:6px}
+thead th{position:static;background:#f9faff}
+}
 </style>
 </head>
 <body>
@@ -709,7 +728,7 @@ thead th{position:sticky;top:200px;z-index:90;background:#f9fafb;box-shadow:0 2p
 <tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1410918" alt="" loading="lazy">真消不过你</td><td>广州小贝科技有限公司</td><td><span class="channel-tag">抖小</span></td><td>1</td><td class="rank">69</td><td>66</td></tr>
 <tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1379070" alt="" loading="lazy">不按套路消</td><td>海南乐果互娱科技有限公司</td><td>-</td><td>1</td><td class="rank">77</td><td>64</td></tr>
 <tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1439913" alt="" loading="lazy">指上休闲王者</td><td>-</td><td>-</td><td>1</td><td class="rank">88</td><td>62</td></tr>
-<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=838383" alt="" loading="lazy">吃碰趣消消</td><td>厦门登游科技有限公司</td><td>-</td><td>1</td><td class="rank">91</td><td>62</td></tr>
+<tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=838383" alt="" loading="lazy">吃碰趣消消</td><td>厦门登游科技有限公司</td><td><span class="channel-tag">抖小</span></td><td>1</td><td class="rank">91</td><td>62</td></tr>
 <tr class="cat-row" id="mat-cat-二合"><td rowspan="5">二合 <span style="color:var(--muted);font-weight:400">(5款)</span></td><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=1348616" alt="" loading="lazy">肥鹅美食街</td><td>豪腾嘉科</td><td><span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>3</td><td class="rank">12</td><td>215 <span style="color:var(--muted);font-size:.8rem" title="3 个素材包得分">(84+71+60)</span></td></tr>
 <tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=139416" alt="" loading="lazy">浪漫餐厅</td><td>柠檬微趣</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">18</td><td>77</td></tr>
 <tr><td><img class="game-icon" src="https://ai.xianjianwendao.com/kb/imgproxy?platform=buy_material&app=382163" alt="" loading="lazy">向往的生活</td><td>深圳必凡</td><td><span class="channel-tag">支付宝</span> <span class="channel-tag">抖小</span> <span class="channel-tag">抖音星图</span> <span class="channel-tag">华为小游戏</span> <span class="channel-tag">iOS</span> <span class="channel-tag">微小</span></td><td>1</td><td class="rank">34</td><td>73</td></tr>
@@ -857,9 +876,17 @@ function scrollToCat(id){
       sel.appendChild(opt);
     });
     sel.onchange = () => { if (sel.value) window.location.href = sel.value; };
-  }).catch(e => {
-    sel.innerHTML = '<option>日期加载失败</option>';
-  });
-})();
-</script>
+    }).catch(e => {
+      sel.innerHTML = '<option>日期加载失败</option>';
+    });
+    })();
+    document.querySelectorAll('section table').forEach(t=>{
+    const w = document.createElement('div');
+    w.className = 'table-wrap';
+    w.style.overflowX = 'auto';
+    w.style.webkitOverflowScrolling = 'touch';
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+    });
+    </script>
 </body></html>
